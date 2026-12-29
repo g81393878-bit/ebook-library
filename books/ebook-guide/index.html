@@ -103,6 +103,68 @@
       background: var(--surface);
       border-bottom: 1px solid var(--border);
       backdrop-filter: blur(8px);
+      transition: transform 0.25s ease;
+    }
+    .topbar.hidden {
+      transform: translateY(-100%);
+    }
+
+    /* Chapter Nav */
+    .chapter-nav {
+      display: flex;
+      justify-content: space-between;
+      gap: 12px;
+      margin-top: 28px;
+      padding-top: 16px;
+      border-top: 1px dashed var(--border);
+    }
+    .chapter-nav a {
+      font-family: "Noto Sans Thai", sans-serif;
+      font-size: 0.88rem;
+      font-weight: 600;
+      color: var(--accent);
+      text-decoration: none;
+      padding: 8px 14px;
+      border-radius: 10px;
+      background: var(--accent-soft);
+      transition: opacity 0.15s ease;
+    }
+    .chapter-nav a:hover { opacity: 0.85; }
+
+    /* Resume Reading Floating Toast */
+    .resume-toast {
+      position: fixed;
+      right: 18px;
+      bottom: 18px;
+      z-index: 80;
+      display: none;
+      align-items: center;
+      gap: 10px;
+      background: var(--accent);
+      color: #fff;
+      padding: 10px 16px;
+      border-radius: 999px;
+      box-shadow: 0 12px 28px rgba(37, 99, 235, 0.35);
+      font-family: "Noto Sans Thai", sans-serif;
+      font-size: 0.88rem;
+      font-weight: 600;
+    }
+    .resume-toast.show { display: flex; }
+    .resume-toast button {
+      background: transparent;
+      border: none;
+      color: #fff;
+      font-family: inherit;
+      font-size: inherit;
+      font-weight: inherit;
+      cursor: pointer;
+      padding: 0;
+    }
+    .resume-toast .close-toast {
+      opacity: 0.8;
+      font-size: 1rem;
+      padding-left: 6px;
+      border-left: 1px solid rgba(255, 255, 255, 0.35);
     }
     .topbar-left {
       display: flex;
@@ -477,6 +539,7 @@
       <div class="book-title-mini ui-font">คู่มือสร้างและขาย eBook ให้ปัง</div>
     </div>
     <div class="controls">
+      <button class="btn" id="ttsBtn" title="ฟังเสียงอ่าน">🔊 ฟัง</button>
       <button class="btn" id="fontDec" title="ลดขนาดตัวอักษร">A-</button>
       <button class="btn" id="fontInc" title="เพิ่มขนาดตัวอักษร">A+</button>
       <button class="btn" id="themeBtn" title="สลับโหมดสี">🌙</button>
@@ -999,6 +1062,94 @@
         e.preventDefault();
       }
     });
+
+    // 1. Auto-hide topbar on scroll down (Distraction-Free reading)
+    const topbar = document.querySelector('.topbar');
+    let lastScrollY = window.scrollY;
+    window.addEventListener('scroll', () => {
+      const y = window.scrollY;
+      if (y > 140 && y > lastScrollY + 6) {
+        topbar.classList.add('hidden');
+      } else if (y < lastScrollY - 6 || y <= 80) {
+        topbar.classList.remove('hidden');
+      }
+      lastScrollY = y;
+    }, { passive: true });
+
+    // 2. Inject Prev / Next Chapter buttons
+    const chapters = Array.from(document.querySelectorAll('section.chapter'));
+    chapters.forEach((sec, idx) => {
+      const nav = document.createElement('div');
+      nav.className = 'chapter-nav';
+      const prev = idx > 0 ? chapters[idx - 1] : null;
+      const next = idx < chapters.length - 1 ? chapters[idx + 1] : null;
+      nav.innerHTML = prev
+        ? `<a href="#${prev.id}">← บทก่อนหน้า</a>`
+        : '<span></span>';
+      if (next) {
+        nav.innerHTML += `<a href="#${next.id}">บทถัดไป →</a>`;
+      }
+      sec.appendChild(nav);
+    });
+
+    // 3. Resume Reading floating toast
+    const resumeToast = document.createElement('div');
+    resumeToast.className = 'resume-toast';
+    document.body.appendChild(resumeToast);
+    try {
+      const saved = JSON.parse(localStorage.getItem(`ebook-progress-${BOOK_ID}`) || 'null');
+      if (saved && saved.scrollY > 180 && saved.percent < 98) {
+        resumeToast.innerHTML = `
+          <button id="resumeGoBtn">📖 อ่านต่อจากจุดเดิม (${saved.percent}%)</button>
+          <button class="close-toast" id="resumeCloseBtn" aria-label="ปิด">×</button>
+        `;
+        resumeToast.classList.add('show');
+        document.getElementById('resumeGoBtn').addEventListener('click', () => {
+          window.scrollTo({ top: saved.scrollY, behavior: 'smooth' });
+          resumeToast.classList.remove('show');
+        });
+        document.getElementById('resumeCloseBtn').addEventListener('click', () => {
+          resumeToast.classList.remove('show');
+        });
+      }
+    } catch {}
+
+    // 4. Text-to-Speech (Listen like an audiobook)
+    const ttsBtn = document.getElementById('ttsBtn');
+    let isSpeaking = false;
+    if ('speechSynthesis' in window) {
+      ttsBtn.addEventListener('click', () => {
+        if (isSpeaking) {
+          window.speechSynthesis.cancel();
+          isSpeaking = false;
+          ttsBtn.textContent = '🔊 ฟัง';
+          return;
+        }
+        const text = Array.from(document.querySelectorAll('.book-page section.chapter p, .book-page section.chapter h2, .book-page section.chapter h3, .book-page section.chapter li'))
+          .map(el => el.innerText.trim())
+          .filter(Boolean)
+          .join('. ');
+        const utter = new SpeechSynthesisUtterance(text);
+        utter.lang = 'th-TH';
+        utter.rate = 1.0;
+        const thVoice = window.speechSynthesis.getVoices().find(v => v.lang && v.lang.toLowerCase().startsWith('th'));
+        if (thVoice) utter.voice = thVoice;
+        utter.onend = () => {
+          isSpeaking = false;
+          ttsBtn.textContent = '🔊 ฟัง';
+        };
+        utter.onerror = () => {
+          isSpeaking = false;
+          ttsBtn.textContent = '🔊 ฟัง';
+        };
+        window.speechSynthesis.cancel();
+        window.speechSynthesis.speak(utter);
+        isSpeaking = true;
+        ttsBtn.textContent = '⏹ หยุด';
+      });
+    } else {
+      ttsBtn.style.display = 'none';
+    }
   </script>
 </body>
 </html>
