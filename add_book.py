@@ -11,6 +11,7 @@ import html
 import json
 import re
 import shutil
+import subprocess
 import sys
 from pathlib import Path
 
@@ -19,6 +20,50 @@ DATA_FILE = ROOT / "data" / "books.json"
 BOOKS_DIR = ROOT / "books"
 SITEMAP_FILE = ROOT / "sitemap.xml"
 INDEX_FILE = ROOT / "index.html"
+
+PRONUNCIATION_MAP = {
+    r"\beBook\b": "อี บุ๊ก",
+    r"\be-book\b": "อี บุ๊ก",
+    r"อีบุ๊ก": "อี บุ๊ก",
+    r"อีบุค": "อี บุ๊ก",
+    r"\bEPUB\b": "อี พับ",
+    r"อีผับ": "อี พับ",
+    r"\bISBN\b": "ไอ เอส บี เอ็น",
+    r"ไอเอสบีเอ็น": "ไอ เอส บี เอ็น",
+    r"\bPDF\b": "พี ดี เอฟ",
+    r"\bSEO\b": "เอส อี โอ",
+    r"\bAI\b": "เอไอ",
+    r"\bCreative IP\b": "ครีเอทีฟ ไอพี",
+}
+
+
+def normalize_for_tts(text: str) -> str:
+    clean = re.sub(r"[#*_`>]+", " ", text)
+    clean = re.sub(r"\[([^\]]+)\]\([^)]+\)", r"\1", clean)
+    for pattern, replacement in PRONUNCIATION_MAP.items():
+        clean = re.sub(pattern, replacement, clean, flags=re.IGNORECASE)
+    return re.sub(r"\s+", " ", clean).strip()
+
+
+def generate_chapter_audio(text: str, out_mp3: Path, speed: float = 1.2, volume: float = 3.0) -> bool:
+    try:
+        from gtts import gTTS
+        import imageio_ffmpeg
+    except ImportError:
+        print("  ! ข้ามการสร้างเสียง: ไม่พบ gTTS หรือ imageio_ffmpeg", file=sys.stderr)
+        return False
+
+    spoken = normalize_for_tts(text)
+    if len(spoken) < 5:
+        return False
+    out_mp3.parent.mkdir(parents=True, exist_ok=True)
+    raw_mp3 = out_mp3.with_suffix(".raw.mp3")
+    gTTS(text=spoken, lang="th", slow=False).save(str(raw_mp3))
+    ff = imageio_ffmpeg.get_ffmpeg_exe()
+    af = f"atempo={speed},volume={volume},alimiter=limit=0.95"
+    subprocess.run([ff, "-y", "-i", str(raw_mp3), "-af", af, str(out_mp3)], check=True, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
+    raw_mp3.unlink(missing_ok=True)
+    return True
 
 
 def slugify(text: str) -> str:
@@ -248,6 +293,8 @@ def main():
     parser.add_argument("--badge", default="ใหม่ • อ่านฟรี", help="ป้ายบนปก")
     parser.add_argument("--description", default="", help="คำอธิบายย่อ")
     parser.add_argument("--cover", default="", help="ไฟล์ภาพปก (.jpg/.png)")
+    parser.add_argument("--with-audio", action="store_true", help="สร้างไฟล์เสียง MP3 ด้วย gTTS + ffmpeg (ดัง 3x, เร็ว 1.2x)")
+    parser.add_argument("--audio-base-url", default="", help="URL ปลายทางของไฟล์เสียง เช่น Cloudflare R2 (เว้นว่างใช้ path ในเครื่อง)")
     args = parser.parse_args()
 
     src = Path(args.source)
@@ -268,6 +315,20 @@ def main():
 
     md_text = src.read_text(encoding="utf-8")
     body_html, toc_html = md_to_html_and_toc(md_text)
+
+    if args.with_audio:
+        audio_path = out_dir / "audio" / "summary.mp3"
+        print("กำลังสร้างไฟล์เสียง MP3 (ดัง 3x, เร็ว 1.2x, ปรับคำอ่านภาษาไทย)...")
+        if generate_chapter_audio(md_text[:3000], audio_path):
+            src_url = f"{args.audio_base_url.rstrip('/')}/{book_id}/summary.mp3" if args.audio_base_url else "audio/summary.mp3"
+            player_html = (
+                f'<div style="margin:0 0 24px; padding:12px 14px; border-radius:12px; background:var(--surface-alt); border:1px solid var(--border);">'
+                f'<div style="font-size:0.85rem; margin-bottom:6px;" class="ui-font">🎧 ฟังเสียงอ่าน (MP3)</div>'
+                f'<audio controls preload="none" style="width:100%; height:36px;"><source src="{src_url}" type="audio/mpeg" /></audio>'
+                f'</div>\n        '
+            )
+            body_html = player_html + body_html
+            print(f"  ✓ สร้างไฟล์เสียงสำเร็จ: {audio_path}")
 
     book = {
         "id": book_id,
