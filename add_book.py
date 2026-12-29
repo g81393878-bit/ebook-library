@@ -121,7 +121,7 @@ def md_to_html_and_toc(md_text: str):
 
     for raw in lines:
         line = raw.strip()
-        if not line:
+        if not line or re.match(r"^!\[\]\[image\d+\]$", line):
             close_lists()
             flush_table()
             continue
