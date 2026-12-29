@@ -142,7 +142,7 @@ def md_to_html_and_toc(md_text: str):
         if m:
             close_lists()
             level = len(m.group(1))
-            title = m.group(2).replace("\\.", ".").strip()
+            title = re.sub(r"\*\*(.+?)\*\*", r"\1", m.group(2).replace("\\.", ".")).strip()
             sec_idx += 1
             anchor = f"sec-{sec_idx}"
             if level <= 2:
