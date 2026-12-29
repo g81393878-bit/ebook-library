@@ -586,7 +586,10 @@
             <span>🧮 มีเครื่องคิดเลขตั้งราคา</span>
             <span>📱 รองรับมือถือ &amp; คอมพิวเตอร์</span>
           </div>
-          <a href="#intro" class="btn-primary">เริ่มอ่านเลย ↓</a>
+          <div style="display:flex; justify-content:center; flex-wrap:wrap; gap:12px;">
+            <a href="#intro" class="btn-primary">เริ่มอ่านเลย ↓</a>
+            <button type="button" class="btn-primary" id="coverTtsBtn" style="background:rgba(255,255,255,0.18); color:#fff; border-color:rgba(255,255,255,0.5);">🔊 ฟังเสียงอ่าน</button>
+          </div>
         </div>
 
         <!-- Intro -->
@@ -1116,40 +1119,41 @@
 
     // 4. Text-to-Speech (Listen like an audiobook)
     const ttsBtn = document.getElementById('ttsBtn');
+    const coverTtsBtn = document.getElementById('coverTtsBtn');
     let isSpeaking = false;
-    if ('speechSynthesis' in window) {
-      ttsBtn.addEventListener('click', () => {
-        if (isSpeaking) {
-          window.speechSynthesis.cancel();
-          isSpeaking = false;
-          ttsBtn.textContent = '🔊 ฟัง';
-          return;
-        }
-        const text = Array.from(document.querySelectorAll('.book-page section.chapter p, .book-page section.chapter h2, .book-page section.chapter h3, .book-page section.chapter li'))
-          .map(el => el.innerText.trim())
-          .filter(Boolean)
-          .join('. ');
-        const utter = new SpeechSynthesisUtterance(text);
-        utter.lang = 'th-TH';
-        utter.rate = 1.0;
-        const thVoice = window.speechSynthesis.getVoices().find(v => v.lang && v.lang.toLowerCase().startsWith('th'));
-        if (thVoice) utter.voice = thVoice;
-        utter.onend = () => {
-          isSpeaking = false;
-          ttsBtn.textContent = '🔊 ฟัง';
-        };
-        utter.onerror = () => {
-          isSpeaking = false;
-          ttsBtn.textContent = '🔊 ฟัง';
-        };
+    const setTtsLabel = (txt) => {
+      if (ttsBtn) ttsBtn.textContent = txt;
+      if (coverTtsBtn) coverTtsBtn.textContent = txt === '🔊 ฟัง' ? '🔊 ฟังเสียงอ่าน' : '⏹ หยุดอ่าน';
+    };
+    const toggleTts = () => {
+      if (!('speechSynthesis' in window)) {
+        alert('เบราว์เซอร์นี้ไม่รองรับเสียงอ่าน กรุณาเปิดใน Chrome / Edge / Safari ครับ');
+        return;
+      }
+      if (isSpeaking) {
         window.speechSynthesis.cancel();
-        window.speechSynthesis.speak(utter);
-        isSpeaking = true;
-        ttsBtn.textContent = '⏹ หยุด';
-      });
-    } else {
-      ttsBtn.style.display = 'none';
-    }
+        isSpeaking = false;
+        setTtsLabel('🔊 ฟัง');
+        return;
+      }
+      const text = Array.from(document.querySelectorAll('.book-page section.chapter p, .book-page section.chapter h2, .book-page section.chapter h3, .book-page section.chapter li'))
+        .map(el => el.innerText.trim())
+        .filter(Boolean)
+        .join('. ');
+      const utter = new SpeechSynthesisUtterance(text);
+      utter.lang = 'th-TH';
+      utter.rate = 1.0;
+      const thVoice = window.speechSynthesis.getVoices().find(v => v.lang && v.lang.toLowerCase().startsWith('th'));
+      if (thVoice) utter.voice = thVoice;
+      utter.onend = () => { isSpeaking = false; setTtsLabel('🔊 ฟัง'); };
+      utter.onerror = () => { isSpeaking = false; setTtsLabel('🔊 ฟัง'); };
+      window.speechSynthesis.cancel();
+      window.speechSynthesis.speak(utter);
+      isSpeaking = true;
+      setTtsLabel('⏹ หยุด');
+    };
+    if (ttsBtn) ttsBtn.addEventListener('click', toggleTts);
+    if (coverTtsBtn) coverTtsBtn.addEventListener('click', toggleTts);
   </script>
 </body>
 </html>
