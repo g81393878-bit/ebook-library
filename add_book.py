@@ -37,8 +37,15 @@ PRONUNCIATION_MAP = {
 }
 
 
+def unescape_gdoc_md(text: str) -> str:
+    return re.sub(r"\\([\\`*_{}\[\]()#+\-.!|$<>~])", r"\1", text)
+
+
 def normalize_for_tts(text: str) -> str:
-    clean = re.sub(r"[#*_`>]+", " ", text)
+    # Strip markdown table separator lines (| :---- |) and pipe symbols
+    clean = re.sub(r"^\|[\s:\-|]+\|$", " ", text, flags=re.M)
+    clean = unescape_gdoc_md(clean)
+    clean = re.sub(r"[#*_`>|]+", " ", clean)
     clean = re.sub(r"\[([^\]]+)\]\([^)]+\)", r"\1", clean)
     for pattern, replacement in PRONUNCIATION_MAP.items():
         clean = re.sub(pattern, replacement, clean, flags=re.IGNORECASE)
@@ -72,6 +79,7 @@ def slugify(text: str) -> str:
 
 
 def inline_md(text: str) -> str:
+    text = unescape_gdoc_md(text)
     text = html.escape(text)
     text = re.sub(r"\*\*(.+?)\*\*", r"<strong>\1</strong>", text)
     text = re.sub(r"\*(.+?)\*", r"<em>\1</em>", text)
@@ -86,6 +94,7 @@ def md_to_html_and_toc(md_text: str):
     toc_items = []
     in_ul = False
     in_ol = False
+    table_rows = []
     sec_idx = 0
 
     def close_lists():
@@ -97,11 +106,36 @@ def md_to_html_and_toc(md_text: str):
             html_parts.append("</ol>")
             in_ol = False
 
+    def flush_table():
+        nonlocal table_rows
+        if not table_rows:
+            return
+        html_parts.append('<div class="table-wrap" style="overflow-x:auto; margin:16px 0;"><table style="width:100%; border-collapse:collapse; font-size:0.92em; border:1px solid var(--border);">')
+        for r_idx, cols in enumerate(table_rows):
+            tag = "th" if r_idx == 0 else "td"
+            bg = "background:var(--surface-alt); font-weight:600;" if r_idx == 0 else ""
+            cells = "".join(f'<{tag} style="padding:10px 12px; border:1px solid var(--border); text-align:left; vertical-align:top; {bg}">{inline_md(c.strip())}</{tag}>' for c in cols)
+            html_parts.append(f"<tr>{cells}</tr>")
+        html_parts.append("</table></div>")
+        table_rows = []
+
     for raw in lines:
         line = raw.strip()
         if not line:
             close_lists()
+            flush_table()
             continue
+
+        # Markdown table row
+        if line.startswith("|") and line.endswith("|"):
+            close_lists()
+            if re.match(r"^\|[\s:\-|]+\|$", line):
+                continue
+            cols = [c for c in line[1:-1].split("|")]
+            table_rows.append(cols)
+            continue
+        else:
+            flush_table()
 
         # Headings
         m = re.match(r"^(#{1,4})\s+(.*)$", line)
@@ -147,6 +181,7 @@ def md_to_html_and_toc(md_text: str):
         html_parts.append(f"<p>{inline_md(line)}</p>")
 
     close_lists()
+    flush_table()
     return "\n        ".join(html_parts), "\n        ".join(toc_items)
 
 
