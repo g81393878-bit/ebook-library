@@ -337,7 +337,7 @@ def main():
         "category": args.category,
         "badge": args.badge,
         "chapters": f"{toc_html.count('<li>')} หัวข้อ",
-        "features": "อ่านออนไลน์ • กันก๊อปปี้เบา",
+        "features": "มีเสียงอ่าน MP3" if args.with_audio else "อ่านออนไลน์ฟรี",
         "description": args.description or args.subtitle or args.title,
         "url": f"books/{book_id}/index.html",
         "coverImage": cover_rel,

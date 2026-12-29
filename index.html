@@ -447,12 +447,12 @@
         subtitle: "จากพฤติกรรมการเงินสู่การจัดพอร์ตระยะยาว การบริหารความเสี่ยง และการประเมินคุณค่ากิจการ",
         category: "การเงิน & การลงทุน",
         badge: "เล่มที่ 2 • อ่านฟรี",
-        chapters: "33 หัวข้อ",
-        features: "อ่านออนไลน์ • กันก๊อปปี้เบา",
+        chapters: "9 บท",
+        features: "มีเสียงอ่าน MP3",
         description: "คู่มือการเงินและการลงทุน 9 บท สังเคราะห์จาก 19 แหล่งข้อมูล ครอบคลุมจิตวิทยาการเงิน ดอกเบี้ยทบต้น พฤติกรรมนักลงทุน การเทรด พอร์ต Core & Satellite และ Value Investing",
         url: "books/psychology-of-money/index.html",
         coverImage: "",
-        coverGradient: "linear-gradient(135deg, #1e3a8a 0%, #2563eb 55%, #0284c7 100%)"
+        coverGradient: "linear-gradient(135deg, #064e3b 0%, #0f766e 55%, #0284c7 100%)"
       },
       {
         id: "ebook-guide",
@@ -574,8 +574,15 @@
         const card = document.createElement("article");
         card.className = "card";
         const coverStyle = book.coverImage
-          ? `background-image: linear-gradient(to top, rgba(15,23,42,0.82) 0%, rgba(15,23,42,0.18) 55%, rgba(15,23,42,0.1) 100%), url('${book.coverImage}'); background-position: center 22%;`
+          ? `background-image: url('${book.coverImage}'); background-position: center 20%; background-size: cover;`
           : `background: ${book.coverGradient || "linear-gradient(135deg, #1e3a8a, #2563eb)"};`;
+
+        const coverTextHtml = book.coverImage
+          ? ""
+          : `<div>
+              <h2 class="card-cover-title">${book.title}</h2>
+              ${book.subtitle ? `<p class="card-cover-sub">${book.subtitle}</p>` : ""}
+            </div>`;
 
         const progressHtml = prog && prog.percent > 0 ? `
           <div class="card-progress">
@@ -586,10 +593,7 @@
         card.innerHTML = `
           <div class="card-cover" style="${coverStyle}">
             <span class="card-badge ui-font">${book.badge || book.category}</span>
-            <div>
-              <h2 class="card-cover-title">${book.title}</h2>
-              ${book.subtitle ? `<p class="card-cover-sub">${book.subtitle}</p>` : ""}
-            </div>
+            ${coverTextHtml}
           </div>
           <div class="card-body">
             <div class="card-meta ui-font">
