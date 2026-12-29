@@ -435,7 +435,7 @@
   </main>
 
   <footer class="ui-font">
-    © คลัง eBook ออนไลน์ • เปิดอ่านฟรีได้ทุกอุปกรณ์
+    © คลัง eBook ออนไลน์ • เปิดอ่านฟรีได้ทุกอุปกรณ์ <span id="visitCounter" style="margin-left:8px; opacity:0.85;"></span>
   </footer>
 
   <script>
@@ -657,6 +657,17 @@
     }
 
     init();
+
+    // Free visitor counter (fails silently if blocked/offline)
+    fetch("https://api.counterapi.dev/v1/ebook-library-thai/visits/up")
+      .then(r => r.ok ? r.json() : null)
+      .then(data => {
+        if (data && typeof data.count === "number") {
+          const el = document.getElementById("visitCounter");
+          if (el) el.textContent = `• 👁 เข้าชม ${data.count.toLocaleString()} ครั้ง`;
+        }
+      })
+      .catch(() => {});
   </script>
 </body>
 </html>
