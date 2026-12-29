@@ -1,0 +1,654 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>คลัง eBook ออนไลน์ — อ่านได้ทันที ไม่ต้องดาวน์โหลด</title>
+  <meta name="description" content="ชั้นหนังสือ eBook ออนไลน์ รองรับหลายร้อยเล่ม เปิดอ่านผ่านเบราว์เซอร์ได้ทันที รองรับมือถือและคอมพิวเตอร์" />
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="คลัง eBook ออนไลน์ — อ่านได้ทันที ไม่ต้องดาวน์โหลด" />
+  <meta property="og:description" content="รวมหนังสือและคู่มือคุณภาพ เปิดอ่านออนไลน์ได้ทุกอุปกรณ์" />
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Thai:wght@400;500;600;700&family=Sarabun:wght@400;500;600&display=swap" rel="stylesheet" />
+
+  <style>
+    :root {
+      --bg: #f8fafc;
+      --surface: #ffffff;
+      --surface-alt: #f1f5f9;
+      --text: #0f172a;
+      --text-muted: #475569;
+      --accent: #2563eb;
+      --accent-soft: #eff6ff;
+      --border: #e2e8f0;
+      --shadow: 0 8px 24px rgba(15, 23, 42, 0.06);
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      font-family: "Sarabun", system-ui, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.65;
+    }
+
+    h1, h2, h3, .ui-font {
+      font-family: "Noto Sans Thai", system-ui, sans-serif;
+    }
+
+    /* Header */
+    .hero {
+      background: linear-gradient(135deg, #0f172a 0%, #1e3a8a 55%, #2563eb 100%);
+      color: #ffffff;
+      padding: 44px 20px 54px;
+      text-align: center;
+    }
+    .hero-inner {
+      max-width: 780px;
+      margin: 0 auto;
+    }
+    .hero-badge {
+      display: inline-block;
+      font-size: 0.78rem;
+      font-weight: 600;
+      letter-spacing: 0.06em;
+      padding: 5px 14px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.16);
+      margin-bottom: 14px;
+    }
+    .hero h1 {
+      font-size: clamp(1.7rem, 3.5vw, 2.5rem);
+      margin: 0 0 10px;
+      line-height: 1.3;
+    }
+    .hero p {
+      margin: 0 auto 22px;
+      max-width: 560px;
+      font-size: 1.02rem;
+      opacity: 0.92;
+    }
+    .search-box {
+      max-width: 500px;
+      margin: 0 auto;
+    }
+    .search-box input {
+      width: 100%;
+      padding: 13px 18px;
+      border-radius: 12px;
+      border: none;
+      font-family: "Noto Sans Thai", sans-serif;
+      font-size: 0.96rem;
+      color: #0f172a;
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.18);
+      outline: none;
+    }
+
+    /* Main Container */
+    .container {
+      max-width: 1180px;
+      margin: -24px auto 64px;
+      padding: 0 20px;
+    }
+
+    /* Continue Reading Shelf */
+    .continue-shelf {
+      display: none;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-left: 4px solid var(--accent);
+      border-radius: 14px;
+      padding: 16px 20px;
+      box-shadow: var(--shadow);
+      margin-bottom: 18px;
+    }
+    .continue-shelf.visible { display: block; }
+    .continue-title {
+      font-size: 0.9rem;
+      font-weight: 700;
+      color: var(--accent);
+      margin: 0 0 10px;
+    }
+    .continue-row {
+      display: flex;
+      gap: 12px;
+      overflow-x: auto;
+      padding-bottom: 4px;
+    }
+    .continue-item {
+      min-width: 260px;
+      max-width: 300px;
+      background: var(--surface-alt);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 10px 14px;
+      text-decoration: none;
+      color: var(--text);
+      flex-shrink: 0;
+      transition: border-color 0.15s ease;
+    }
+    .continue-item:hover { border-color: var(--accent); }
+    .continue-item-title {
+      font-family: "Noto Sans Thai", sans-serif;
+      font-size: 0.9rem;
+      font-weight: 600;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+    .continue-item-meta {
+      font-size: 0.78rem;
+      color: var(--text-muted);
+      margin: 4px 0 6px;
+    }
+
+    /* Progress Bar */
+    .progress-mini {
+      width: 100%;
+      height: 5px;
+      background: var(--border);
+      border-radius: 999px;
+      overflow: hidden;
+    }
+    .progress-mini-fill {
+      height: 100%;
+      background: linear-gradient(90deg, #2563eb, #06b6d4);
+      border-radius: 999px;
+    }
+
+    /* Toolbar */
+    .toolbar {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 12px 16px;
+      box-shadow: var(--shadow);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-bottom: 24px;
+    }
+    .tabs {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+    .tab {
+      font-family: "Noto Sans Thai", sans-serif;
+      font-size: 0.86rem;
+      font-weight: 500;
+      padding: 6px 13px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--text-muted);
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+    .tab:hover {
+      border-color: var(--accent);
+      color: var(--accent);
+    }
+    .tab.active {
+      background: var(--accent);
+      border-color: var(--accent);
+      color: #ffffff;
+    }
+    .toolbar-right {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+    .sort-select {
+      font-family: "Noto Sans Thai", sans-serif;
+      font-size: 0.84rem;
+      padding: 6px 10px;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--text);
+      cursor: pointer;
+    }
+    .count {
+      font-size: 0.85rem;
+      color: var(--text-muted);
+    }
+
+    /* Grid */
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+      gap: 20px;
+    }
+
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      overflow: hidden;
+      box-shadow: var(--shadow);
+      display: flex;
+      flex-direction: column;
+      transition: transform 0.18s ease, box-shadow 0.18s ease;
+    }
+    .card:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 14px 32px rgba(15, 23, 42, 0.1);
+    }
+
+    .card-cover {
+      height: 175px;
+      padding: 18px;
+      color: #ffffff;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      position: relative;
+      background-size: cover;
+      background-position: center;
+    }
+    .card-badge {
+      align-self: flex-start;
+      font-size: 0.72rem;
+      font-weight: 600;
+      padding: 4px 10px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.22);
+      backdrop-filter: blur(4px);
+    }
+    .card-cover-title {
+      font-size: 1.12rem;
+      font-weight: 700;
+      line-height: 1.35;
+      margin: 0;
+      text-shadow: 0 2px 10px rgba(0, 0, 0, 0.25);
+    }
+    .card-cover-sub {
+      font-size: 0.8rem;
+      opacity: 0.92;
+      margin: 4px 0 0;
+    }
+
+    .card-body {
+      padding: 16px 18px 18px;
+      display: flex;
+      flex-direction: column;
+      flex: 1;
+    }
+    .card-meta {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      font-size: 0.78rem;
+      color: var(--accent);
+      font-weight: 600;
+      margin-bottom: 8px;
+    }
+    .card-desc {
+      font-size: 0.9rem;
+      color: var(--text-muted);
+      margin: 0 0 14px;
+      flex: 1;
+      display: -webkit-box;
+      -webkit-line-clamp: 3;
+      -webkit-box-orient: vertical;
+      overflow: hidden;
+    }
+    .card-progress {
+      margin-bottom: 12px;
+    }
+    .card-progress-label {
+      font-size: 0.76rem;
+      color: var(--text-muted);
+      margin-bottom: 4px;
+      font-family: "Noto Sans Thai", sans-serif;
+    }
+    .card-actions {
+      display: flex;
+      gap: 8px;
+    }
+    .btn {
+      font-family: "Noto Sans Thai", sans-serif;
+      font-size: 0.86rem;
+      font-weight: 600;
+      padding: 8px 13px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--text);
+      text-decoration: none;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      transition: all 0.15s ease;
+    }
+    .btn:hover { background: var(--surface-alt); }
+    .btn-primary {
+      flex: 1;
+      background: var(--accent);
+      border-color: var(--accent);
+      color: #ffffff;
+    }
+    .btn-primary:hover {
+      background: #1d4ed8;
+      border-color: #1d4ed8;
+    }
+
+    /* Placeholder card */
+    .card-add {
+      border: 2px dashed var(--border);
+      background: var(--surface-alt);
+      box-shadow: none;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      padding: 32px 20px;
+      color: var(--text-muted);
+      min-height: 320px;
+    }
+    .card-add:hover {
+      transform: none;
+      box-shadow: none;
+      border-color: var(--accent);
+    }
+    .card-add code {
+      background: var(--surface);
+      padding: 2px 6px;
+      border-radius: 6px;
+      font-size: 0.85em;
+      color: var(--accent);
+    }
+
+    /* Load more */
+    .load-more-wrap {
+      text-align: center;
+      margin-top: 28px;
+    }
+    .load-more-btn {
+      padding: 10px 26px;
+      font-size: 0.92rem;
+    }
+
+    .empty {
+      grid-column: 1 / -1;
+      text-align: center;
+      padding: 48px 20px;
+      color: var(--text-muted);
+      background: var(--surface);
+      border: 1px dashed var(--border);
+      border-radius: 14px;
+    }
+
+    footer {
+      text-align: center;
+      color: var(--text-muted);
+      font-size: 0.85rem;
+      padding: 0 20px 36px;
+    }
+  </style>
+</head>
+<body>
+  <header class="hero">
+    <div class="hero-inner">
+      <div class="hero-badge ui-font">ONLINE BOOKSHELF • รองรับคลังหนังสือหลักร้อยเล่ม</div>
+      <h1>คลัง eBook ออนไลน์</h1>
+      <p>รวมคู่มือและหนังสือคุณภาพ เปิดอ่านบนมือถือหรือคอมพิวเตอร์ได้ทันทีจากลิงก์เดียว</p>
+      <div class="search-box">
+        <input type="search" id="searchInput" placeholder="ค้นหาชื่อหนังสือ หมวดหมู่ หรือหัวข้อที่สนใจ..." />
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+    <!-- Continue Reading Shelf (auto-shows when user has progress) -->
+    <section class="continue-shelf" id="continueShelf" aria-label="อ่านต่อจากที่ค้างไว้">
+      <h2 class="continue-title ui-font">📖 อ่านต่อจากที่ค้างไว้</h2>
+      <div class="continue-row" id="continueRow"></div>
+    </section>
+
+    <div class="toolbar">
+      <div class="tabs" id="categoryTabs"></div>
+      <div class="toolbar-right">
+        <select id="sortSelect" class="sort-select" aria-label="เรียงลำดับ">
+          <option value="default">เรียง: ล่าสุด / แนะนำ</option>
+          <option value="progress">เรียง: อ่านค้างไว้</option>
+          <option value="title">เรียง: ชื่อ ก–ฮ</option>
+        </select>
+        <div class="count ui-font" id="bookCount">กำลังโหลด...</div>
+      </div>
+    </div>
+
+    <div class="grid" id="bookGrid"></div>
+    <div class="load-more-wrap" id="loadMoreWrap" style="display:none;">
+      <button class="btn load-more-btn" id="loadMoreBtn">โหลดเพิ่ม</button>
+    </div>
+  </main>
+
+  <footer class="ui-font">
+    เพิ่มหนังสือเล่มใหม่ได้ที่ <code>data/books.json</code> • รองรับการแสดงผลแบบแบ่งหน้า (ทีละ 24 เล่ม) เพื่อความเร็วแม้มีเป็นร้อยเล่ม
+  </footer>
+
+  <script>
+    const PAGE_SIZE = 24;
+    const FALLBACK_BOOKS = [
+      {
+        id: "ebook-guide",
+        title: "คู่มือสร้างและขาย eBook ให้ปัง",
+        subtitle: "จากไอเดียสู่สินทรัพย์ดิจิทัลและ Creative IP",
+        category: "คู่มือ How-to",
+        badge: "แนะนำ • อ่านฟรี",
+        chapters: "7 บท + บทนำ",
+        features: "มีเครื่องคิดเลขตั้งราคา",
+        description: "ครบทุกขั้นตอนตั้งแต่ภาพรวมตลาดโลกและไทย การใช้ AI ช่วยผลิตต้นฉบับ เทคนิคจัดหน้ามาตรฐาน ลิขสิทธิ์ & ISBN ช่องทางวางขาย สูตรตั้งราคา ไปจนถึงแผนปฏิบัติการ 30 วัน",
+        url: "books/ebook-guide/index.html",
+        coverImage: "books/ebook-guide/cover.jpg",
+        coverGradient: "linear-gradient(135deg, #1e3a8a 0%, #2563eb 55%, #0284c7 100%)"
+      }
+    ];
+
+    let allBooks = [];
+    let activeCategory = "ทั้งหมด";
+    let searchQuery = "";
+    let sortMode = "default";
+    let visibleCount = PAGE_SIZE;
+
+    const grid = document.getElementById("bookGrid");
+    const tabsEl = document.getElementById("categoryTabs");
+    const countEl = document.getElementById("bookCount");
+    const searchInput = document.getElementById("searchInput");
+    const sortSelect = document.getElementById("sortSelect");
+    const loadMoreWrap = document.getElementById("loadMoreWrap");
+    const loadMoreBtn = document.getElementById("loadMoreBtn");
+    const continueShelf = document.getElementById("continueShelf");
+    const continueRow = document.getElementById("continueRow");
+
+    function getProgress(bookId) {
+      try {
+        const raw = localStorage.getItem(`ebook-progress-${bookId}`);
+        if (!raw) return null;
+        return JSON.parse(raw);
+      } catch {
+        return null;
+      }
+    }
+
+    function renderContinueShelf() {
+      const inProgress = allBooks
+        .map(book => ({ book, prog: getProgress(book.id) }))
+        .filter(item => item.prog && item.prog.percent > 0)
+        .sort((a, b) => (b.prog.updatedAt || 0) - (a.prog.updatedAt || 0))
+        .slice(0, 6);
+
+      if (inProgress.length === 0) {
+        continueShelf.classList.remove("visible");
+        return;
+      }
+      continueShelf.classList.add("visible");
+      continueRow.innerHTML = inProgress.map(({ book, prog }) => `
+        <a class="continue-item" href="${book.url}">
+          <div class="continue-item-title">${book.title}</div>
+          <div class="continue-item-meta ui-font">อ่านไป ${prog.percent}%</div>
+          <div class="progress-mini"><div class="progress-mini-fill" style="width:${prog.percent}%"></div></div>
+        </a>
+      `).join("");
+    }
+
+    function renderTabs() {
+      const categories = ["ทั้งหมด", ...new Set(allBooks.map(b => b.category))];
+      tabsEl.innerHTML = "";
+      categories.forEach(cat => {
+        const btn = document.createElement("button");
+        btn.className = "tab" + (cat === activeCategory ? " active" : "");
+        btn.textContent = cat;
+        btn.addEventListener("click", () => {
+          activeCategory = cat;
+          visibleCount = PAGE_SIZE;
+          renderTabs();
+          renderGrid();
+        });
+        tabsEl.appendChild(btn);
+      });
+    }
+
+    function getFilteredBooks() {
+      const q = searchQuery.trim().toLowerCase();
+      let list = allBooks.filter(book => {
+        const matchCat = activeCategory === "ทั้งหมด" || book.category === activeCategory;
+        const matchQ = !q ||
+          book.title.toLowerCase().includes(q) ||
+          (book.subtitle || "").toLowerCase().includes(q) ||
+          (book.category || "").toLowerCase().includes(q) ||
+          (book.description || "").toLowerCase().includes(q);
+        return matchCat && matchQ;
+      });
+
+      if (sortMode === "title") {
+        list = [...list].sort((a, b) => a.title.localeCompare(b.title, "th"));
+      } else if (sortMode === "progress") {
+        list = [...list].sort((a, b) => {
+          const pa = getProgress(a.id)?.percent || 0;
+          const pb = getProgress(b.id)?.percent || 0;
+          return pb - pa;
+        });
+      }
+      return list;
+    }
+
+    function renderGrid() {
+      const filtered = getFilteredBooks();
+      const slice = filtered.slice(0, visibleCount);
+      countEl.textContent = `แสดง ${slice.length} จาก ${filtered.length} เล่ม`;
+      grid.innerHTML = "";
+
+      if (filtered.length === 0) {
+        grid.innerHTML = `<div class="empty ui-font">ไม่พบหนังสือที่ตรงกับคำค้นหา</div>`;
+        loadMoreWrap.style.display = "none";
+        return;
+      }
+
+      slice.forEach(book => {
+        const prog = getProgress(book.id);
+        const card = document.createElement("article");
+        card.className = "card";
+        const coverStyle = book.coverImage
+          ? `background-image: linear-gradient(to top, rgba(15,23,42,0.75), rgba(15,23,42,0.1)), url('${book.coverImage}');`
+          : `background: ${book.coverGradient || "linear-gradient(135deg, #1e3a8a, #2563eb)"};`;
+
+        const progressHtml = prog && prog.percent > 0 ? `
+          <div class="card-progress">
+            <div class="card-progress-label">อ่านแล้ว ${prog.percent}%</div>
+            <div class="progress-mini"><div class="progress-mini-fill" style="width:${prog.percent}%"></div></div>
+          </div>` : "";
+
+        card.innerHTML = `
+          <div class="card-cover" style="${coverStyle}">
+            <span class="card-badge ui-font">${book.badge || book.category}</span>
+            <div>
+              <h2 class="card-cover-title">${book.title}</h2>
+              ${book.subtitle ? `<p class="card-cover-sub">${book.subtitle}</p>` : ""}
+            </div>
+          </div>
+          <div class="card-body">
+            <div class="card-meta ui-font">
+              <span>📘 ${book.chapters || ""}</span>
+              ${book.features ? `<span>✨ ${book.features}</span>` : ""}
+            </div>
+            <p class="card-desc">${book.description || ""}</p>
+            ${progressHtml}
+            <div class="card-actions">
+              <a class="btn btn-primary" href="${book.url}">${prog && prog.percent > 0 ? "อ่านต่อ →" : "อ่านเลย →"}</a>
+              <button class="btn share-btn" data-url="${book.url}">แชร์</button>
+            </div>
+          </div>
+        `;
+        grid.appendChild(card);
+      });
+
+      if (activeCategory === "ทั้งหมด" && !searchQuery.trim() && filtered.length < 6) {
+        const addCard = document.createElement("div");
+        addCard.className = "card card-add ui-font";
+        addCard.innerHTML = `
+          <div style="font-size:2rem; margin-bottom:8px;">＋</div>
+          <h3 style="margin:0 0 8px; color:var(--text);">พื้นที่สำหรับเล่มถัดไป</h3>
+          <p style="margin:0; font-size:0.9rem;">วางโฟลเดอร์หนังสือใหม่ใน <code>books/</code><br />แล้วเพิ่มรายการใน <code>data/books.json</code></p>
+        `;
+        grid.appendChild(addCard);
+      }
+
+      loadMoreWrap.style.display = filtered.length > visibleCount ? "block" : "none";
+
+      document.querySelectorAll(".share-btn").forEach(btn => {
+        btn.addEventListener("click", async () => {
+          const fullUrl = new URL(btn.dataset.url, window.location.href).href;
+          try {
+            await navigator.clipboard.writeText(fullUrl);
+            btn.textContent = "คัดลอกแล้ว!";
+            setTimeout(() => (btn.textContent = "แชร์"), 1800);
+          } catch {
+            alert(fullUrl);
+          }
+        });
+      });
+    }
+
+    searchInput.addEventListener("input", (e) => {
+      searchQuery = e.target.value;
+      visibleCount = PAGE_SIZE;
+      renderGrid();
+    });
+
+    sortSelect.addEventListener("change", (e) => {
+      sortMode = e.target.value;
+      renderGrid();
+    });
+
+    loadMoreBtn.addEventListener("click", () => {
+      visibleCount += PAGE_SIZE;
+      renderGrid();
+    });
+
+    async function init() {
+      try {
+        const res = await fetch("data/books.json");
+        if (!res.ok) throw new Error("fetch failed");
+        allBooks = await res.json();
+      } catch {
+        allBooks = FALLBACK_BOOKS;
+      }
+      renderContinueShelf();
+      renderTabs();
+      renderGrid();
+    }
+
+    init();
+  </script>
+</body>
+</html>

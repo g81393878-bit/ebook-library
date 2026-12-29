@@ -1,0 +1,1004 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>คู่มือสร้างและขาย eBook ให้ปัง: จากไอเดียสู่สินทรัพย์ดิจิทัลและ Creative IP</title>
+
+  <!-- Open Graph / Social Share Meta Tags (พร้อมสำหรับแชร์ลง Facebook Page) -->
+  <meta name="description" content="คู่มือครบวงจรตั้งแต่ภาพรวมตลาด eBook โลกและไทย การใช้ AI ช่วยผลิตต้นฉบับ เทคนิคจัดหน้า ลิขสิทธิ์ & Creative IP ช่องทางวางขาย สูตรตั้งราคา ไปจนถึงแผนปฏิบัติการ 30 วัน" />
+  <meta property="og:type" content="book" />
+  <meta property="og:title" content="คู่มือสร้างและขาย eBook ให้ปัง: จากไอเดียสู่สินทรัพย์ดิจิทัลและ Creative IP" />
+  <meta property="og:description" content="อ่านออนไลน์ได้ทันที ไม่ต้องดาวน์โหลด! รวมครบทุกขั้นตอนจากไอเดียสู่การสร้างสินทรัพย์ดิจิทัลและ Creative IP พร้อมเครื่องคิดเลขตั้งราคา eBook" />
+
+  <!-- Thai Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Thai:wght@400;500;600;700&family=Sarabun:ital,wght@0,400;0,500;0,600;0,700;1,400&display=swap" rel="stylesheet" />
+
+  <style>
+    :root {
+      --bg: #f8fafc;
+      --surface: #ffffff;
+      --surface-alt: #f1f5f9;
+      --text: #1e293b;
+      --text-muted: #475569;
+      --accent: #2563eb;
+      --accent-soft: #eff6ff;
+      --border: #e2e8f0;
+      --shadow: 0 10px 30px rgba(15, 23, 42, 0.08);
+      --reader-font-size: 17px;
+      --sidebar-w: 300px;
+    }
+
+    [data-theme="sepia"] {
+      --bg: #f4ecd8;
+      --surface: #fbf6ea;
+      --surface-alt: #efe5cc;
+      --text: #3d3122;
+      --text-muted: #6b5742;
+      --accent: #b45309;
+      --accent-soft: #fef3c7;
+      --border: #e2d5b7;
+      --shadow: 0 10px 30px rgba(61, 49, 34, 0.08);
+    }
+
+    [data-theme="dark"] {
+      --bg: #0f172a;
+      --surface: #1e293b;
+      --surface-alt: #0f172a;
+      --text: #e2e8f0;
+      --text-muted: #94a3b8;
+      --accent: #60a5fa;
+      --accent-soft: rgba(59, 130, 246, 0.16);
+      --border: #334155;
+      --shadow: 0 10px 30px rgba(0, 0, 0, 0.35);
+    }
+
+    * { box-sizing: border-box; }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      margin: 0;
+      font-family: "Sarabun", system-ui, -apple-system, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      font-size: var(--reader-font-size);
+      line-height: 1.85;
+      transition: background 0.25s ease, color 0.25s ease;
+    }
+
+    h1, h2, h3, h4, .ui-font {
+      font-family: "Noto Sans Thai", system-ui, sans-serif;
+    }
+
+    /* Progress Bar */
+    .progress-track {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 4px;
+      background: transparent;
+      z-index: 100;
+    }
+    .progress-bar {
+      height: 100%;
+      width: 0%;
+      background: linear-gradient(90deg, #2563eb, #06b6d4);
+      transition: width 0.1s linear;
+    }
+
+    /* Top Toolbar */
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 10px 18px;
+      background: var(--surface);
+      border-bottom: 1px solid var(--border);
+      backdrop-filter: blur(8px);
+    }
+    .topbar-left {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      min-width: 0;
+    }
+    .book-title-mini {
+      font-size: 0.92rem;
+      font-weight: 600;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      color: var(--text);
+    }
+    .controls {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-shrink: 0;
+    }
+    .btn {
+      font-family: "Noto Sans Thai", sans-serif;
+      font-size: 0.85rem;
+      font-weight: 500;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--text);
+      padding: 6px 10px;
+      border-radius: 8px;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+    .btn:hover {
+      background: var(--surface-alt);
+      border-color: var(--accent);
+    }
+    .btn-primary {
+      background: var(--accent);
+      color: #fff;
+      border-color: var(--accent);
+      padding: 10px 20px;
+      font-size: 0.98rem;
+      font-weight: 600;
+      border-radius: 10px;
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .btn-primary:hover {
+      opacity: 0.92;
+      background: var(--accent);
+    }
+    .toc-toggle { display: none; }
+
+    /* Layout */
+    .layout {
+      display: flex;
+      max-width: 1280px;
+      margin: 0 auto;
+      position: relative;
+    }
+
+    /* Sidebar TOC */
+    .sidebar {
+      width: var(--sidebar-w);
+      flex-shrink: 0;
+      position: sticky;
+      top: 57px;
+      height: calc(100vh - 57px);
+      overflow-y: auto;
+      padding: 20px 16px 32px;
+      border-right: 1px solid var(--border);
+      background: var(--surface);
+    }
+    .sidebar-title {
+      font-size: 0.82rem;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--text-muted);
+      margin: 0 0 12px 8px;
+      font-weight: 700;
+    }
+    .toc-list {
+      list-style: none;
+      margin: 0;
+      padding: 0;
+    }
+    .toc-list li { margin-bottom: 4px; }
+    .toc-list a {
+      display: block;
+      padding: 7px 10px;
+      border-radius: 8px;
+      font-size: 0.88rem;
+      line-height: 1.45;
+      color: var(--text-muted);
+      text-decoration: none;
+      transition: all 0.15s ease;
+    }
+    .toc-list a:hover,
+    .toc-list a.active {
+      background: var(--accent-soft);
+      color: var(--accent);
+      font-weight: 600;
+    }
+    .toc-sub {
+      padding-left: 16px !important;
+      font-size: 0.82rem !important;
+    }
+
+    /* Main Content */
+    .content {
+      flex: 1;
+      min-width: 0;
+      padding: 28px 24px 80px;
+    }
+    .book-page {
+      max-width: 820px;
+      margin: 0 auto;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      box-shadow: var(--shadow);
+      padding: 40px 44px;
+    }
+
+    /* Cover */
+    .cover {
+      text-align: center;
+      padding: 36px 24px 40px;
+      margin-bottom: 36px;
+      border-radius: 16px;
+      background: linear-gradient(135deg, #1e3a8a 0%, #2563eb 55%, #0284c7 100%);
+      color: #ffffff;
+    }
+    .cover-badge {
+      display: inline-block;
+      font-size: 0.78rem;
+      font-weight: 600;
+      letter-spacing: 0.06em;
+      padding: 5px 14px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.18);
+      margin-bottom: 18px;
+    }
+    .cover h1 {
+      font-size: clamp(1.6rem, 3.2vw, 2.35rem);
+      line-height: 1.35;
+      margin: 0 0 14px;
+      font-weight: 700;
+    }
+    .cover p {
+      max-width: 600px;
+      margin: 0 auto 24px;
+      font-size: 1rem;
+      opacity: 0.94;
+      line-height: 1.65;
+    }
+    .cover-meta {
+      display: flex;
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: 16px;
+      font-size: 0.85rem;
+      opacity: 0.9;
+      margin-bottom: 26px;
+    }
+    .cover .btn-primary {
+      background: #ffffff;
+      color: #1d4ed8;
+      border-color: #ffffff;
+    }
+    .cover .btn-primary:hover {
+      background: #eff6ff;
+    }
+
+    /* Chapters */
+    section.chapter {
+      padding-top: 24px;
+      margin-top: 32px;
+      border-top: 1px solid var(--border);
+    }
+    section.chapter:first-of-type {
+      border-top: none;
+      margin-top: 0;
+      padding-top: 0;
+    }
+    h2 {
+      font-size: 1.45rem;
+      line-height: 1.4;
+      color: var(--accent);
+      margin: 0 0 14px;
+    }
+    h3 {
+      font-size: 1.15rem;
+      line-height: 1.45;
+      margin: 26px 0 10px;
+      color: var(--text);
+    }
+    p { margin: 0 0 14px; }
+    ul, ol {
+      margin: 0 0 16px;
+      padding-left: 24px;
+    }
+    li { margin-bottom: 8px; }
+
+    /* Callout & Quote */
+    .callout {
+      background: var(--accent-soft);
+      border-left: 4px solid var(--accent);
+      padding: 14px 18px;
+      border-radius: 0 10px 10px 0;
+      margin: 18px 0;
+      font-size: 0.96em;
+    }
+
+    /* Responsive Tables */
+    .table-wrap {
+      overflow-x: auto;
+      margin: 18px 0 22px;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+    }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.9em;
+      min-width: 580px;
+    }
+    th, td {
+      padding: 11px 13px;
+      text-align: left;
+      border-bottom: 1px solid var(--border);
+      vertical-align: top;
+      line-height: 1.55;
+    }
+    th {
+      background: var(--surface-alt);
+      font-family: "Noto Sans Thai", sans-serif;
+      font-weight: 600;
+      color: var(--text);
+    }
+    tr:last-child td { border-bottom: none; }
+
+    /* Formula & Calculator */
+    .calc-card {
+      background: var(--surface-alt);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 20px;
+      margin: 22px 0;
+    }
+    .calc-card h4 {
+      margin: 0 0 12px;
+      font-size: 1.02rem;
+      color: var(--accent);
+    }
+    .calc-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(170px, 1fr));
+      gap: 12px;
+      margin-bottom: 14px;
+    }
+    .calc-field label {
+      display: block;
+      font-size: 0.82rem;
+      font-family: "Noto Sans Thai", sans-serif;
+      color: var(--text-muted);
+      margin-bottom: 4px;
+    }
+    .calc-field input,
+    .calc-field select {
+      width: 100%;
+      padding: 8px 10px;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--text);
+      font-size: 0.95rem;
+    }
+    .calc-result {
+      padding: 12px 16px;
+      background: var(--surface);
+      border-radius: 10px;
+      border: 1px dashed var(--accent);
+      font-family: "Noto Sans Thai", sans-serif;
+      font-size: 0.98rem;
+    }
+    .calc-result strong {
+      color: var(--accent);
+      font-size: 1.2rem;
+    }
+
+    /* Footer */
+    .book-footer {
+      margin-top: 40px;
+      padding-top: 20px;
+      border-top: 1px solid var(--border);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 12px;
+      font-size: 0.88rem;
+      color: var(--text-muted);
+    }
+
+    /* Mobile Drawer */
+    .backdrop {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background: rgba(15, 23, 42, 0.45);
+      z-index: 40;
+    }
+    @media (max-width: 960px) {
+      .toc-toggle { display: inline-flex; }
+      .sidebar {
+        position: fixed;
+        top: 0;
+        left: 0;
+        height: 100vh;
+        z-index: 60;
+        transform: translateX(-100%);
+        transition: transform 0.25s ease;
+        box-shadow: 0 20px 50px rgba(0, 0, 0, 0.25);
+      }
+      .sidebar.open { transform: translateX(0); }
+      .backdrop.open { display: block; }
+      .content { padding: 16px 12px 64px; }
+      .book-page { padding: 24px 18px; border-radius: 14px; }
+      .cover { padding: 28px 16px 30px; }
+    }
+
+    /* Light Copy Protection */
+    .book-page {
+      -webkit-user-select: none;
+      -moz-user-select: none;
+      -ms-user-select: none;
+      user-select: none;
+    }
+    .book-page input,
+    .book-page select,
+    .book-page textarea {
+      -webkit-user-select: text;
+      -moz-user-select: text;
+      -ms-user-select: text;
+      user-select: text;
+    }
+    @media print {
+      body * { display: none !important; }
+      body::after {
+        content: "เนื้อหานี้สงวนลิขสิทธิ์ ไม่อนุญาตให้พิมพ์หรือทำซ้ำ";
+        display: block;
+        text-align: center;
+        padding: 80px 20px;
+        font-family: "Noto Sans Thai", sans-serif;
+        font-size: 1.2rem;
+        color: #1e293b;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="progress-track"><div class="progress-bar" id="progressBar"></div></div>
+
+  <header class="topbar">
+    <div class="topbar-left">
+      <a href="../../index.html" class="btn" style="text-decoration:none; display:inline-flex; align-items:center;" title="กลับไปชั้นหนังสือ">← ชั้นหนังสือ</a>
+      <button class="btn toc-toggle" id="tocToggle" aria-label="เปิดสารบัญ">☰ สารบัญ</button>
+      <div class="book-title-mini ui-font">คู่มือสร้างและขาย eBook ให้ปัง</div>
+    </div>
+    <div class="controls">
+      <button class="btn" id="fontDec" title="ลดขนาดตัวอักษร">A-</button>
+      <button class="btn" id="fontInc" title="เพิ่มขนาดตัวอักษร">A+</button>
+      <button class="btn" id="themeBtn" title="สลับโหมดสี">🌙</button>
+      <button class="btn" id="shareBtn" title="คัดลอกลิงก์">แชร์</button>
+    </div>
+  </header>
+
+  <div class="backdrop" id="backdrop"></div>
+
+  <div class="layout">
+    <nav class="sidebar" id="sidebar" aria-label="สารบัญ">
+      <div class="sidebar-title ui-font">สารบัญ</div>
+      <ul class="toc-list" id="tocList">
+        <li><a href="#intro">บทนำ: ทำไม eBook ถึงน่าจับตามอง</a></li>
+        <li><a href="#ch1">1. ภาพรวมตลาด eBook โลกและไทย</a></li>
+        <li><a class="toc-sub" href="#ch1-1">1.1 ตลาด eBook ระดับโลก</a></li>
+        <li><a class="toc-sub" href="#ch1-2">1.2 ตลาดหนังสือไทยและ Meb–Kobo</a></li>
+        <li><a href="#ch2">2. วางแผนหัวข้อ วิจัย และใช้ AI</a></li>
+        <li><a class="toc-sub" href="#ch2-1">2.1 การเลือกแนวและวิจัยตลาด</a></li>
+        <li><a class="toc-sub" href="#ch2-2">2.2 โครงสร้างเล่มและความยาว</a></li>
+        <li><a class="toc-sub" href="#ch2-3">2.3 AI และระบบอัตโนมัติ</a></li>
+        <li><a href="#ch3">3. จัดหน้า ออกแบบปก เตรียมไฟล์</a></li>
+        <li><a class="toc-sub" href="#ch3-1">3.1 ตั้งค่าหน้ากระดาษ &amp; ฟอนต์</a></li>
+        <li><a class="toc-sub" href="#ch3-2">3.2 แบ่งหน้า &amp; สารบัญอัตโนมัติ</a></li>
+        <li><a class="toc-sub" href="#ch3-3">3.3 ปก &amp; เช็กลิสต์ก่อนเผยแพร่</a></li>
+        <li><a href="#ch4">4. ลิขสิทธิ์ ISBN และ Creative IP</a></li>
+        <li><a href="#ch5">5. แผนที่แพลตฟอร์มวางจำหน่าย</a></li>
+        <li><a href="#ch6">6. สูตรตั้งราคา การตลาด &amp; Flipbook</a></li>
+        <li><a class="toc-sub" href="#ch6-1">6.1 เครื่องคิดเลขตั้งราคา</a></li>
+        <li><a class="toc-sub" href="#ch6-3">6.3 เครื่องมือทำ Flipbook</a></li>
+        <li><a href="#ch7">7. อนาคต eBook และแผน 30 วัน</a></li>
+      </ul>
+    </nav>
+
+    <main class="content">
+      <article class="book-page">
+        <!-- Cover -->
+        <div class="cover">
+          <div class="cover-badge ui-font">ONLINE EBOOK • อ่านได้ทันทีไม่ต้องดาวน์โหลด</div>
+          <h1>คู่มือสร้างและขาย eBook ให้ปัง:<br />จากไอเดียสู่สินทรัพย์ดิจิทัลและ Creative IP</h1>
+          <p>สังเคราะห์องค์ความรู้ครบวงจรตั้งแต่ภาพรวมตลาดโลกและไทย การเขียนด้วย AI การจัดหน้ามาตรฐาน ลิขสิทธิ์และ ISBN ช่องทางจัดจำหน่าย สูตรตั้งราคา ไปจนถึงแผนปฏิบัติการ 30 วัน</p>
+          <div class="cover-meta ui-font">
+            <span>📘 7 บท + บทนำ</span>
+            <span>🧮 มีเครื่องคิดเลขตั้งราคา</span>
+            <span>📱 รองรับมือถือ &amp; คอมพิวเตอร์</span>
+          </div>
+          <a href="#intro" class="btn-primary">เริ่มอ่านเลย ↓</a>
+        </div>
+
+        <!-- Intro -->
+        <section class="chapter" id="intro">
+          <h2>บทนำ: ทำไม eBook จึงเป็นธุรกิจสินทรัพย์ดิจิทัลที่น่าจับตามองที่สุด</h2>
+          <p>ในระบบเศรษฐกิจดิจิทัลปัจจุบัน การสร้างรายได้จากองค์ความรู้และความคิดสร้างสรรค์ไม่ได้จำกัดอยู่เพียงผู้ที่มีเงินทุนสูงหรือมีชื่อเสียงในวงกว้างอีกต่อไป เอกสารแนวทางธุรกิจดิจิทัลจากคลังความรู้ eLibrary ชี้ให้เห็นความแตกต่างเชิงโครงสร้างระหว่างธุรกิจดั้งเดิมกับธุรกิจหนังสืออิเล็กทรอนิกส์ (eBook) ว่า ธุรกิจทั่วไปอย่างร้านอาหารหรือร้านเสื้อผ้าต้องแบกรับต้นทุนค่าเช่าสถานที่ ค่าสต็อกสินค้า ค่าสาธารณูปโภค และค่าจ้างพนักงาน ในขณะที่ eBook เป็นการจำหน่าย <strong>"ข้อมูล"</strong> ไม่ใช่ <strong>"วัตถุ"</strong> จึงมีต้นทุนการผลิตซ้ำแทบเป็นศูนย์ ผู้เขียนสามารถสร้างสรรค์ผลงานเพียงครั้งเดียวและส่งต่อขายซ้ำได้หลายร้อยหลายพันครั้งตลอด 24 ชั่วโมงโดยไม่ต้องสต็อกสินค้า</p>
+          <p>การเปลี่ยนแปลงนี้เปิดโอกาสให้ผู้สร้างสรรค์อิสระก้าวข้ามจากรูปแบบการ "ขายเวลาแลกเงิน" ไปสู่การสร้าง "สินทรัพย์ดิจิทัล" ที่ก่อให้เกิดรายได้ระยะยาว คู่มือฉบับนี้สังเคราะห์องค์ความรู้ครบวงจรตั้งแต่มุมมองตลาดระดับมหภาคทั้งในไทยและทั่วโลก กระบวนการวิจัยและเขียนเนื้อหาด้วยความช่วยเหลือของเทคโนโลยี AI เทคนิคการจัดหน้าและเตรียมไฟล์ตามมาตรฐานแพลตฟอร์ม การคุ้มครองลิขสิทธิ์และการต่อยอดสู่ทรัพย์สินทางปัญญาเชิงสร้างสรรค์ (Creative IP) การเลือกช่องทางจัดจำหน่าย ไปจนถึงสูตรคำนวณราคาและการทำตลาดออนไลน์อย่างเป็นระบบ</p>
+        </section>
+
+        <!-- Chapter 1 -->
+        <section class="chapter" id="ch1">
+          <h2>1. ภาพรวมตลาด eBook โลกและไทย: โอกาสจากสินทรัพย์ดิจิทัลต้นทุนต่ำ</h2>
+          <p>การทำความเข้าใจขนาดและทิศทางของตลาดคือก้าวแรกที่ช่วยให้ผู้สร้างสรรค์ประเมินศักยภาพของอุตสาหกรรมสิ่งพิมพ์ดิจิทัลได้อย่างแม่นยำ ข้อมูลจากสถาบันวิจัยระดับสากลและหน่วยงานด้านเศรษฐกิจของไทยต่างสะท้อนภาพการขยายตัวที่ต่อเนื่อง แม้ตัวเลขคาดการณ์จะแตกต่างกันตามขอบเขตการสำรวจของแต่ละสถาบัน</p>
+
+          <h3 id="ch1-1">1.1 ขนาดและการเติบโตของตลาด eBook ระดับโลก</h3>
+          <p>รายงานวิจัยตลาดจากหลายสำนักยืนยันตรงกันว่าตลาด eBook โลกกำลังขยายตัวอย่างมีนัยสำคัญ โดยได้รับแรงหนุนจากการเข้าถึงสมาร์ตโฟน อินเทอร์เน็ต และการเรียนรู้ผ่านระบบดิจิทัลที่เพิ่มขึ้นทั่วโลก</p>
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>สถาบันวิจัย / แหล่งข้อมูล</th>
+                  <th>ขอบเขตตลาด</th>
+                  <th>มูลค่าฐาน / ปัจจุบัน</th>
+                  <th>มูลค่าคาดการณ์ในอนาคต</th>
+                  <th>CAGR</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td>Fortune Business Insights</td>
+                  <td>ตลาด eBook โลก</td>
+                  <td>50.61 พันล้าน USD (2025) / 59.2 พันล้าน USD (2026)</td>
+                  <td>207.81 พันล้าน USD (2034)</td>
+                  <td>16.99%</td>
+                </tr>
+                <tr>
+                  <td>Technavio</td>
+                  <td>ตลาด eBook โลก</td>
+                  <td>—</td>
+                  <td>เพิ่มขึ้น 16.81 พันล้าน USD (2025–2030)</td>
+                  <td>11.2%</td>
+                </tr>
+                <tr>
+                  <td>Grand View Research</td>
+                  <td>ตลาดบริการหนังสือออนไลน์</td>
+                  <td>26.2 พันล้าน USD (2026)</td>
+                  <td>32.4 พันล้าน USD (2030)</td>
+                  <td>5.6%</td>
+                </tr>
+                <tr>
+                  <td>Mordor Intelligence</td>
+                  <td>ตลาดเครื่องอ่าน eBook Reader โลก</td>
+                  <td>8.31 พันล้าน USD (2568)</td>
+                  <td>11.9 พันล้าน USD (2574)</td>
+                  <td>6.24%</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+          <p>Fortune Business Insights ยังประเมินว่าภายในปี 2574 จำนวนผู้อ่าน eBook ทั่วโลกจะเพิ่มขึ้นแตะระดับ <strong>1,560 ล้านคน</strong> หรือคิดเป็นประมาณ 1 ใน 5 ของผู้อ่านทั้งหมด โดยในปี 2025 ภูมิภาคอเมริกาเหนือครองส่วนแบ่งรายได้สูงสุดที่ 34% (เฉพาะสหรัฐฯ ราว 33%) รองลงมาคือเอเชียแปซิฟิก 29% (ญี่ปุ่น 7% ของเอเชียแปซิฟิก) และยุโรป 27% ขณะที่กลุ่มผู้ใช้งานบุคคลทั่วไปครองสัดส่วนตลาดโลกประมาณ 44% ตามรายงานของ Fortune Business Insights และคิดเป็น 61.8% ของรายได้ในปี 2026 ตามข้อมูลของ Mordor Intelligence</p>
+          <p>โครงสร้างตลาดเพิ่มเติมพบว่า โมเดลการสมัครสมาชิกแบบอ่านได้ไม่จำกัด (Subscription) ครองส่วนแบ่งรายได้สูงถึง <strong>55.91%</strong> หมวดหนังสือนิยาย (Fiction) มีสัดส่วน <strong>44.02%</strong> ส่วนกลุ่มการ์ตูนและนิยายภาพ (Comics and Graphic Novels) มีอัตราเติบโตเร็วที่สุดที่ 4.65% ต่อปี และในฝั่งผู้ใช้งานระดับสถาบันและองค์กรคาดว่าจะเติบโตเร็วที่สุดที่ 5% ต่อปีระหว่างปี 2027–2032</p>
+
+          <h3 id="ch1-2">1.2 พลวัตตลาดหนังสือไทยและระบบนิเวศ Meb–Kobo</h3>
+          <p>สำหรับประเทศไทย บทวิเคราะห์ของลงทุนแมนบันทึกพัฒนาการของตลาด eBook ในไทยไว้ว่ามีมูลค่า 3,439 ล้านบาทในปี 2563 และเพิ่มเป็น 3,753 ล้านบาทในปี 2564 (เติบโตเฉลี่ย 8% ต่อปี) ต่อมาข้อมูลจากสมาคมผู้จัดพิมพ์และผู้จำหน่ายหนังสือแห่งประเทศไทย (PUBAT) ระบุว่าตลาดหนังสือไทยโดยรวมขยายตัวจาก 13,000 ล้านบาทในปี 2564 เป็น 20,000 ล้านบาทในปี 2568 และคาดว่าจะเพิ่มเป็น 21,000 ล้านบาทในปี 2569</p>
+          <div class="callout">
+            <strong>สถิติเด่นปี 2568:</strong> คนไทยใช้เวลาอ่านหนังสือเฉลี่ย <strong>64 นาทีต่อวัน</strong> สัดส่วนผู้ซื้อ eBook อยู่ที่ 40%–43% (หนังสือรูปเล่ม 57%) แต่เมื่อพิจารณาด้าน<strong>สัดส่วนการอ่านจริง</strong> พบว่า การอ่านผ่าน eBook สูงถึง <strong>66%</strong> เทียบกับหนังสือรูปเล่ม 34% และกลุ่มผู้ใหญ่อายุ 50 ปีขึ้นไปก็มีสัดส่วนการอ่านบนอุปกรณ์อิเล็กทรอนิกส์สูงถึง 64%–66%
+          </div>
+          <p>สำนักงานนโยบายและยุทธศาสตร์การค้า (สนค.) ระบุว่าในปี 2567 มูลค่าตลาดเฉพาะกลุ่ม eBook ในไทยอยู่ที่ <strong>3,963 ล้านบาท</strong> และคาดว่าจะเติบโตเฉลี่ย 4.58% ต่อปีในช่วงปี 2567–2570</p>
+          <p>รายงานประจำปี (ณ 31 ธันวาคม 2568) ของบริษัท เมพ คอร์ปอเรชั่น จำกัด (มหาชน) หรือ Meb ผู้นำตลาด eBook ไทยบริหารแพลตฟอร์มสำคัญดังนี้:</p>
+          <ul>
+            <li><strong>meb (www.mebmarket.com) และ readAwrite (www.readAwrite.com):</strong> ใช้ฐานบัญชีผู้ใช้ร่วมกันประมาณ 15.4 ล้านราย โดย meb มี MAU ราว 700,000 ราย เน้นขายหนังสือเป็นเล่ม หนังสือเสียง และ E-Buffet ส่วน readAwrite มี MAU สูงถึง 5.7 ล้านราย เน้นนิยายรายตอนและนิยายแชทแบบ UGC (1 meb coin = 1 บาท)</li>
+            <li><strong>lunarwrite และ Hytexts:</strong> lunarwrite เป็นแพลตฟอร์มวรรณกรรมออนไลน์ภาษาต่างประเทศสำหรับผู้อ่านทั่วโลก (ชำระด้วย lunarwrite Gems) ขณะที่ Hytexts มีผู้ใช้ลงทะเบียนราว 59,000 ราย และ MAU 16,000 ราย</li>
+            <li><strong>moresheet และ Hibrary:</strong> moresheet เป็นตลาดซื้อขายชีทสรุปบทเรียนจากมหาวิทยาลัย ส่วน Hibrary เป็นแพลตฟอร์มห้องสมุดออนไลน์สำหรับองค์กร โรงเรียน มหาวิทยาลัย หน่วยงานรัฐ และโรงพยาบาล มีผู้ใช้ลงทะเบียนราว 446,000 ราย และ MAU 72,000 ราย</li>
+          </ul>
+          <p>นอกจากซอฟต์แวร์แล้ว Meb ยังขยายสู่ฮาร์ดแวร์โดยเป็นตัวแทนจำหน่ายอย่างเป็นทางการของ <strong>Rakuten Kobo</strong> นำเข้า 3 รุ่น ได้แก่ Kobo Clara BW (6 นิ้ว 6,490 บาท), Kobo Clara Colour และ Kobo Libra Colour (7 นิ้ว E Ink Kaleido 3 กันน้ำ IPX8 รองรับ Kobo Stylus 2 ราคาเปิดตัวพิเศษ 9,990 บาท จากปกติ 10,490 บาท) วางจำหน่ายผ่าน ReaderShip.me และหน้าร้าน B2S 4 สาขาหลัก (เซ็นทรัลเวิลด์ ชิดลม ลาดพร้าว เมกาบางนา)</p>
+        </section>
+
+        <!-- Chapter 2 -->
+        <section class="chapter" id="ch2">
+          <h2>2. การวางแผนหัวข้อ วิจัยตลาด และการผลิตต้นฉบับด้วยพลัง AI</h2>
+          <p>ความสำเร็จของ eBook เริ่มต้นจากการวิจัยตลาดเพื่อค้นหาจุดตัดระหว่างความถนัดของผู้เขียนกับปัญหาที่ผู้อ่านยินดีจ่ายเงินแก้ไข</p>
+
+          <h3 id="ch2-1">2.1 การเลือกแนวหนังสือและการวิจัยตลาด</h3>
+          <p>ประเภทสินค้าดิจิทัลและ eBook ที่ได้รับความนิยม ได้แก่ นิยายและเรื่องสั้น (รัก สืบสวน แฟนตาซี นิยายวาย/BL), คู่มือ How-to (หาเงินออนไลน์ สอนใช้ AI เทคนิคการตลาด สูตรอาหาร สุขภาพ), หนังสือพัฒนาตนเอง, สมุดแพลนเนอร์ (Planner) และ To-do list, สมุดภาพระบายสี, หนังสือเสียง (Audiobook) รวมถึงใบงานและแบบฝึกหัด</p>
+          <ol>
+            <li><strong>สำรวจความต้องการและแนวโน้ม:</strong> ใช้ Google Trends ตรวจสอบคำค้นหาที่กำลังนิยม ควบคู่กับหมวดขายดีบนเว็บไซต์จำหน่าย eBook ชั้นนำ</li>
+            <li><strong>ตั้งต้นจากปัญหาของกลุ่มเป้าหมาย:</strong> ระบุให้ชัดเจนว่าผู้อ่านเป้าหมายคือใคร และพวกเขากำลังเผชิญปัญหาใดที่ต้องการคำตอบเร่งด่วน</li>
+            <li><strong>วิเคราะห์คู่แข่งเพื่อสร้างจุดต่าง:</strong> ศึกษาหนังสือหัวข้อเดียวกันเพื่อออกแบบโครงสร้าง มุมมอง และตัวอย่างที่ลึกซึ้งและแตกต่างกว่า</li>
+          </ol>
+
+          <h3 id="ch2-2">2.2 การเรียบเรียงต้นฉบับและการกำหนดโครงสร้างเล่ม</h3>
+          <p>ผสานข้อมูลจากการค้นคว้าเข้ากับประสบการณ์ตรงและผลลัพธ์จริงของผู้เขียน ใช้ภาษาที่เป็นกันเอง แบ่งย่อหน้ากระชับ ใช้รายการแบบจุด กราฟิก ตาราง และสรุปท้ายบท</p>
+          <ul>
+            <li><strong>eBook เพื่อการตลาดหรือแจกฟรี:</strong> ความยาวประมาณ 10–30 หน้า เน้นกระชับและตรงประเด็น</li>
+            <li><strong>eBook ให้ความรู้เชิงลึกหรือสำหรับจำหน่าย:</strong> ความยาวประมาณ 50–200 หน้า เน้นคุณค่าและความครบถ้วน</li>
+            <li><strong>นิยายรักสั้นสำหรับตลาดเฉพาะกลุ่ม (เช่น Google Play Books):</strong> แนะนำ 20–50 หน้า</li>
+          </ul>
+          <p><strong>ลำดับองค์ประกอบมาตรฐานภายในเล่ม:</strong> หน้าปก → หน้าเครดิตและช่องทางติดต่อผู้แต่ง → คำนำ → สารบัญ → เนื้อเรื่อง → คำขอบคุณ</p>
+
+          <h3 id="ch2-3">2.3 การประยุกต์ใช้เครื่องมือ AI และระบบอัตโนมัติ</h3>
+          <ul>
+            <li><strong>ด้านเนื้อหาและเสียง:</strong> ใช้ ChatGPT ช่วยระดมสมอง วางโครงเรื่อง ร่างเนื้อหา หรือขัดเกลาภาษา และใช้ Whisper สำหรับงานถอดเสียงหรือต่อยอดสู่หนังสือเสียง</li>
+            <li><strong>ด้านภาพประกอบและหน้าปก:</strong> ใช้ Midjourney, Leonardo AI, DALL-E, Sora และฟีเจอร์ AI ของ Canva เพื่อสร้างภาพปกและภาพประกอบที่มีเอกลักษณ์โดยไม่ละเมิดลิขสิทธิ์ผู้อื่น</li>
+            <li><strong>ด้านระบบอัตโนมัติ:</strong> ใช้ Make เพื่อเชื่อมโยงขั้นตอนการผลิตและจัดการคอนเทนต์อัตโนมัติ ช่วยให้วางแผนผลิต eBook ให้เสร็จสมบูรณ์ได้ภายใน 1 เดือน</li>
+          </ul>
+        </section>
+
+        <!-- Chapter 3 -->
+        <section class="chapter" id="ch3">
+          <h2>3. เทคนิคการจัดหน้า ออกแบบปก และเตรียมไฟล์มาตรฐานมืออาชีพ</h2>
+          <p>แพลตฟอร์มไทยส่วนใหญ่เช่น Meb และ Pinto นิยมให้เตรียมไฟล์ต้นฉบับ 2 รูปแบบ คือ <strong>ไฟล์ PDF</strong> (คงการจัดวางและภาพสีตามต้นฉบับ) และ <strong>ไฟล์ Word (.doc / .docx)</strong> เพื่อนำไปแปลงเป็น <strong>ไฟล์ EPUB</strong> ที่ปรับขนาดตัวอักษรให้เข้ากับหน้าจอทุกอุปกรณ์</p>
+
+          <h3 id="ch3-1">3.1 การตั้งค่าหน้ากระดาษ ฟอนต์ และย่อหน้า</h3>
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>องค์ประกอบ</th>
+                  <th>ค่ามาตรฐานแนะนำ (Word / OpenOffice)</th>
+                  <th>ข้อควรระวังสำหรับไฟล์ EPUB</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td>ขนาดหน้ากระดาษ</td>
+                  <td>ขนาด A5 (ครึ่งหนึ่งของ A4)</td>
+                  <td>เหมาะกับหน้าจออุปกรณ์พกพาและอ่านง่ายกว่า A4</td>
+                </tr>
+                <tr>
+                  <td>ระยะขอบ (Margins)</td>
+                  <td>บน–ล่าง 1.2–1.8 ซม. / ซ้าย–ขวา 1.2–1.5 ซม. (หรือ Normal)</td>
+                  <td>ช่อง <strong>Gutter (เย็บกระดาษ) ต้องตั้งเป็น 0</strong> เสมอ</td>
+                </tr>
+                <tr>
+                  <td>รูปแบบและขนาดฟอนต์</td>
+                  <td>Sarabun หรือ Cordia / CordiaUPC ขนาด 16–18 pt (เนื้อหา) และ 22 pt (หัวเรื่อง)</td>
+                  <td>ต้องใช้ฟอนต์เดียวกันทั้งไฟล์ และขนาดเนื้อหาเท่ากันทั้งหมด</td>
+                </tr>
+                <tr>
+                  <td>การจัดแนวและย่อหน้า</td>
+                  <td>Alignment: ชิดซ้าย (Left) / First line: 1.27 ซม. (0.5 นิ้ว)</td>
+                  <td>กด Ctrl+A เพื่อตั้งค่าให้สม่ำเสมอทั้งเอกสาร</td>
+                </tr>
+                <tr>
+                  <td>ระยะห่างบรรทัด</td>
+                  <td>Line spacing: Single หรือ 1.5 line</td>
+                  <td>ห้ามใช้ Exactly หรือ At least เพราะอาจทำให้บรรทัดซ้อนกัน</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+          <p><em>หมายเหตุ:</em> หากจัดหน้าผ่าน Word บนมือถือแนะนำขนาด 14 pt ขึ้นไป ส่วนบน <strong>Canva</strong> แนะนำเนื้อหาหลัก 11–14 pt และหัวข้อ 18–24 pt</p>
+
+          <h3 id="ch3-2">3.2 เทคนิคการแบ่งหน้า ทำสารบัญอัตโนมัติ และการแก้ปัญหา</h3>
+          <ul>
+            <li>ใช้ <strong>Page Break (Ctrl + Enter)</strong> ทุกครั้งเมื่อจบบทแทนการกด Enter ซ้ำๆ และใช้ <strong>Section Break (Next Page)</strong> เพื่อแยกคำนำ/สารบัญออกจากเนื้อหา</li>
+            <li>สร้างสารบัญอัตโนมัติโดยกำหนด Style ชื่อบทเป็น <strong>Heading 1</strong> หากต้องการขึ้นบรรทัดใหม่ในหัวข้อเดียวกันให้กด <strong>Shift + Enter</strong></li>
+            <li>หากรูปแบบตัวอักษรเพี้ยน ให้คลุมดำแล้วกด <strong>Ctrl + Spacebar</strong> (Clear All Formatting) ก่อนตั้งค่า Heading ใหม่และกด Update Heading 1 to Match Selection</li>
+          </ul>
+
+          <h3 id="ch3-3">3.3 การออกแบบปก ภาพประกอบ และเช็กลิสต์ 5 ข้อก่อนเผยแพร่</h3>
+          <p>ขนาดหน้าปกมาตรฐานที่แนะนำคือ <strong>1600 × 2400 px</strong> สามารถสร้างจาก Canva หรือ AI และควรลดขนาดไฟล์ภาพประกอบให้เหมาะสมเพื่อไม่ให้ไฟล์ใหญ่เกินจนอัปโหลดไม่ผ่าน พร้อมทำไฟล์ <strong>ตัวอย่างอ่าน (Sample)</strong> แยกต่างหาก</p>
+          <div class="callout">
+            <strong>เช็กลิสต์ตรวจไฟล์ EPUB 5 ข้อ (จาก Pinto E-book):</strong>
+            <ol style="margin-top:8px; margin-bottom:0;">
+              <li><strong>ภาพประกอบ:</strong> แสดงผลครบถ้วน อยู่ถูกตำแหน่ง ไม่เลื่อนหลุดหน้า</li>
+              <li><strong>สารบัญ:</strong> หัวข้อครบถ้วนและกดลิงก์ข้ามบทได้ถูกต้อง</li>
+              <li><strong>หัวเรื่อง:</strong> รูปแบบและขนาด Heading สม่ำเสมอทั้งเล่ม</li>
+              <li><strong>การจัดเรียงข้อความ:</strong> ไม่มีย่อหน้าแปลกปลอม ไม่ฉีกคำกลางบรรทัด เว้นวรรคและระยะบรรทัดเท่ากัน</li>
+              <li><strong>เชิงอรรถ (Footnote):</strong> กดดูและแสดงผลเลขตัวยกได้ถูกต้อง</li>
+            </ol>
+          </div>
+        </section>
+
+        <!-- Chapter 4 -->
+        <section class="chapter" id="ch4">
+          <h2>4. ลิขสิทธิ์ รหัส ISBN และการยกระดับสู่ Creative IP</h2>
+          <h3>4.1 การคุ้มครองลิขสิทธิ์และขั้นตอนการจดแจ้ง</h3>
+          <p>ตามหลักกฎหมายลิขสิทธิ์ไทย <strong>ผู้เขียนไม่จำเป็นต้องจดทะเบียนลิขสิทธิ์ก่อน</strong> ก็สามารถเผยแพร่และวางขาย eBook ได้ทันที เพราะลิขสิทธิ์เกิดขึ้นโดยอัตโนมัติตั้งแต่วินาทีที่สร้างสรรค์ผลงานเสร็จสมบูรณ์ อย่างไรก็ตาม ควรปฏิบัติดังนี้:</p>
+          <ul>
+            <li>ระบุข้อความสงวนลิขสิทธิ์หน้าแรก เช่น <code>© 2025 ชื่อผู้แต่ง. All rights reserved. ห้ามคัดลอก ทำซ้ำ หรือเผยแพร่โดยไม่ได้รับอนุญาต</code></li>
+            <li>ยื่นจดแจ้งข้อมูลลิขสิทธิ์ออนไลน์ผ่านระบบ <strong>e-Service กรมทรัพย์สินทางปัญญา</strong> (ทางเลือกแนะนำสำหรับงานเชิงพาณิชย์) ใช้สำเนาบัตรประชาชนและไฟล์หนังสือ ค่าธรรมเนียมประมาณ 300–500 บาท ใช้เวลา 7–30 วัน</li>
+          </ul>
+
+          <h3>4.2 รหัสมาตรฐานสากล ISBN</h3>
+          <p><strong>ISBN ไม่ใช่ลิขสิทธิ์</strong> แต่เป็นรหัสประจำตัวหนังสือมาตรฐานสากลที่จำเป็นสำหรับวางจำหน่ายบนแพลตฟอร์มใหญ่ๆ เช่น Meb, Ookbee, Amazon Kindle, Shopee หรือ Lazada ยื่นขอได้ที่ <strong>สำนักหอสมุดแห่งชาติ</strong> โดยไม่มีค่าใช้จ่าย</p>
+
+          <h3>4.3 ยุทธศาสตร์ Creative IP และแนวทาง 6Es</h3>
+          <p>สนค. กระทรวงพาณิชย์ชี้ว่า eBook คือจุดเริ่มต้นของ <strong>Creative IP</strong> ที่ต่อยอดเป็นซีรีส์ ภาพยนตร์ เกม แอนิเมชัน และสินค้าลิขสิทธิ์ได้ เช่น ในจีนปี 2568 รายได้จากการดัดแปลงวรรณกรรมออนไลน์สูงถึง 368,000 ล้านหยวน (โต 23.13%) ส่วนไทยปี 2567 เจ้าของลิขสิทธิ์ (IP Owner) มีรายได้จาก e-book 873 ล้านบาท โดย สนค. เสนอแนวทาง <strong>6Es</strong>:</p>
+          <ol>
+            <li><strong>Enact an Integrated E-Book Development Strategy</strong></li>
+            <li><strong>Establish an E-Book Market Intelligence System</strong></li>
+            <li><strong>Enhance Talent and Enterprise Capabilities</strong></li>
+            <li><strong>Ensure Fair Platform Competition</strong></li>
+            <li><strong>Expand Institutional and Public Demand</strong></li>
+            <li><strong>Elevate E-Book Market Reach and Creative IP Value</strong></li>
+          </ol>
+        </section>
+
+        <!-- Chapter 5 -->
+        <section class="chapter" id="ch5">
+          <h2>5. แผนที่แพลตฟอร์มวางจำหน่าย eBook ในไทยและตลาดโลก</h2>
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>กลุ่มแพลตฟอร์ม</th>
+                  <th>ชื่อแพลตฟอร์ม</th>
+                  <th>จุดเด่นและเนื้อหาที่เหมาะ</th>
+                  <th>ค่าธรรมเนียม / เงื่อนไขสำคัญ</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td>ตลาดทั่วไป (ไทย)</td>
+                  <td>Meb (Mebmarket)</td>
+                  <td>ฐานผู้อ่านใหญ่สุดในไทย เด่นนิยายและ How-to เช็กยอด Real-time</td>
+                  <td>เริ่มต้น 0 บาท หัก 30% (นักเขียนรับ 70% โอนเดือนถัดไป)</td>
+                </tr>
+                <tr>
+                  <td>ตลาดทั่วไป (ไทย)</td>
+                  <td>Ookbee</td>
+                  <td>ครบทั้ง E-Book, Audiobook, นิตยสาร เด่นระบบ Subscription</td>
+                  <td>แบ่งรายได้ตามนโยบายแพลตฟอร์ม</td>
+                </tr>
+                <tr>
+                  <td>ตลาดทั่วไป (ไทย)</td>
+                  <td>Pinto (PintoBook)</td>
+                  <td>เหมาะกับมือใหม่ นิยายเฉพาะทาง ผูกได้สูงสุด 3 หมวด</td>
+                  <td>รองรับ PDF/EPUB ลดราคาสูงสุด 50% แยกราคา Google Play ได้</td>
+                </tr>
+                <tr>
+                  <td>ตลาดทั่วไป (ไทย)</td>
+                  <td>Hytexts</td>
+                  <td>แพลตฟอร์ม E-Book และนิตยสารดิจิทัลในไทย</td>
+                  <td>ขายรายเล่มและรายตอน (Hytexts Coin / เงินสด)</td>
+                </tr>
+                <tr>
+                  <td>ร้านหนังสือ/วิชาการ</td>
+                  <td>SE-ED / Naiin / ChulaBook</td>
+                  <td>SE-ED เด่นการศึกษา/IT; Naiin ความรู้ทั่วไป; ChulaBook วิชาการ</td>
+                  <td>เหมาะกับหนังสือที่มีโครงสร้างชัดเจนหรือระดับวิชาการ</td>
+                </tr>
+                <tr>
+                  <td>นิยาย / Web Novel</td>
+                  <td>Dek-D / ReadAwrite / Fictionlog / Kawebook / ธัญวลัย</td>
+                  <td>ชุมชนนักอ่านนิยายรายตอนขนาดใหญ่</td>
+                  <td>ธัญวลัยมีระบบรวมเล่ม E-Book อัตโนมัติจากนิยายรายตอน</td>
+                </tr>
+                <tr>
+                  <td>ตลาดสากล</td>
+                  <td>Google Play Books</td>
+                  <td>ผู้ใช้ Android ทั่วโลก เหมาะกับนิยายสั้นและสาย Tech</td>
+                  <td>หัก 30% และต้องคำนวณ VAT 7% ในไทยร่วมด้วย</td>
+                </tr>
+                <tr>
+                  <td>ตลาดสากล</td>
+                  <td>Amazon KDP / Apple Books / Kobo / Leanpub</td>
+                  <td>Amazon KDP ใหญ่สุดในโลก; Leanpub เด่น Programming/IT</td>
+                  <td>เหมาะกับหนังสือภาษาอังกฤษและตลาดต่างประเทศ</td>
+                </tr>
+                <tr>
+                  <td>ขายตรง / Marketplace</td>
+                  <td>Gumroad / Payhip / Etsy / Shopee / Lazada / FB Marketplace</td>
+                  <td>สร้างแบรนด์ขายตรง แพลนเนอร์ สมุดระบายสี สูตรอาหาร</td>
+                  <td>กำหนดราคา โปรโมชัน และ Bundle ได้อิสระ</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+          <p><strong>ขั้นตอนลงขายบน Meb:</strong> อัปโหลดผ่านหน้าเว็บเท่านั้น → สมัคร Publisher Console (สำเนาบัตรประชาชน + หน้าสมุดบัญชี) รออนุมัติ 1–3 วัน → อัปโหลด Word/PDF กรอกรายละเอียด ปก ตั้งราคา → รอตรวจอีก 1–3 วันก่อนเปิดขายจริง</p>
+          <p><strong>จุดเด่น Pinto:</strong> อัปโหลดได้ทั้ง PDF/EPUB ผูกหมวดสูงสุด 3 หมวด ใส่แท็กคีย์เวิร์ด ตั้งส่วนลดได้สูงสุด 50% และตั้งราคาสำหรับ Google Play แยกได้</p>
+        </section>
+
+        <!-- Chapter 6 -->
+        <section class="chapter" id="ch6">
+          <h2>6. สูตรตั้งราคา กลยุทธ์การตลาด และการเผยแพร่แบบอ่านบนเพจ (Flipbook)</h2>
+
+          <h3 id="ch6-1">6.1 สูตรคำนวณราคา eBook จากจำนวนคำและต้นทุน</h3>
+          <p>สูตรตั้งต้น: <code>ราคาประมาณ (บาท) = จำนวนคำ × ตัวคูณระดับงาน (0.002, 0.0025, หรือ 0.003)</code> แล้วบวกต้นทุนคงที่เฉลี่ยต่อเล่ม (<code>ต้นทุนรวม ÷ ยอดขายขั้นต่ำที่คาดหวัง</code>) จากนั้นปรับเป็นเลขลงท้ายที่น่าซื้อ เช่น 219, 239 หรือ 259 บาท</p>
+
+          <!-- Interactive Price Calculator -->
+          <div class="calc-card">
+            <h4>🧮 เครื่องคิดเลขตั้งราคา eBook (ตามสูตรในบทที่ 6.1)</h4>
+            <div class="calc-grid">
+              <div class="calc-field">
+                <label for="wordCount">จำนวนคำในเล่ม</label>
+                <input type="number" id="wordCount" value="100000" min="0" step="1000" />
+              </div>
+              <div class="calc-field">
+                <label for="multiplier">ตัวคูณระดับงาน</label>
+                <select id="multiplier">
+                  <option value="0.002">0.002 (อ่านเพลิน จัดโปรโมชันง่าย)</option>
+                  <option value="0.0025" selected>0.0025 (สมดุล มาตรฐาน)</option>
+                  <option value="0.003">0.003 (เนื้อหาแน่น รูปเล่มสวย)</option>
+                </select>
+              </div>
+              <div class="calc-field">
+                <label for="fixedCost">ต้นทุนคงที่รวม (บาท เช่น ค่าปก)</label>
+                <input type="number" id="fixedCost" value="1500" min="0" step="100" />
+              </div>
+              <div class="calc-field">
+                <label for="minSales">ยอดขายขั้นต่ำที่คาดหวัง (เล่ม)</label>
+                <input type="number" id="minSales" value="30" min="1" step="1" />
+              </div>
+            </div>
+            <div class="calc-result" id="calcResult">
+              ราคาตั้งต้นจากจำนวนคำ: 250 บาท + ต้นทุนต่อเล่ม: 50 บาท = <strong>300 บาท</strong> (แนะนำปรับลงท้ายสวยๆ เช่น 299 บาท)
+            </div>
+          </div>
+
+          <h3>6.2 กลยุทธ์การตลาด 360 องศาสำหรับนักเขียนอิสระ</h3>
+          <p>เริ่มจากภายในตัวหนังสือด้วย SEO (คำอธิบายและแท็กคีย์เวิร์ด), <strong>ไฟล์ตัวอย่างอ่านฟรี 1–2 ตอน</strong> และการจัดชุด <strong>Bundle</strong> จากนั้นใช้โซเชียลมีเดียอย่าง Facebook, TikTok, Instagram, Lemon8, Pinterest และ LINE OA เล่าเบื้องหลัง ทำภาพ Mockup และแชร์รีวิวจริง</p>
+
+          <h3 id="ch6-3">6.3 เครื่องมือทำ Flipbook เพื่อแชร์ให้อ่านบนเพจและเว็บไซต์</h3>
+          <ul>
+            <li><strong>FlipHTML5:</strong> แปลง PDF เป็น Flipbook ทันที มีคลาวด์โฮสติ้งฟรี สร้างลิงก์ QR Code และ Embed code รองรับ iPhone, iPad, Android แทรกวิดีโอ เสียง สไลด์โชว์ AI และมีระบบขายตรงบนแพลตฟอร์ม</li>
+            <li><strong>Canva (Flipbooks):</strong> ออกแบบปก จัดหน้า และแปลงเป็นลิงก์ Flipbook เปิดอ่านออนไลน์ได้ทันที</li>
+            <li><strong>Anyflip และ Issuu:</strong> Anyflip มีเทมเพลตสำเร็จรูปและแทรกมัลติมีเดียได้ ส่วน Issuu เป็นแพลตฟอร์มสากลสำหรับเผยแพร่สิ่งพิมพ์ออนไลน์</li>
+          </ul>
+        </section>
+
+        <!-- Chapter 7 -->
+        <section class="chapter" id="ch7">
+          <h2>7. ทิศทางอนาคตของอุตสาหกรรม eBook และแผนปฏิบัติการ 30 วัน</h2>
+          <h3>7.1 เทรนด์อนาคต 4 ประการ</h3>
+          <ol>
+            <li><strong>Multi-modal และ Interactive:</strong> หน้ากระดาษนิ่งกำลังถูกแทนที่ด้วย 3D วิดีโอ เสียง และ Gamification</li>
+            <li><strong>AI กับ Personalization และการแปลภาษา:</strong> ช่วยแนะนำหนังสือเฉพาะบุคคล และลดต้นทุนการแปล/Localization ได้มากถึง 40%</li>
+            <li><strong>Subscription เติบโตเร็ว:</strong> ผู้ใช้แบบสมาชิกบริโภคเนื้อหามากกว่าผู้ซื้อรายเล่มถึง 3 เท่า</li>
+            <li><strong>Mobile-First:</strong> เอเชียแปซิฟิกและอเมริกาใต้ที่เน้นอ่านผ่านมือถือมี Engagement สูงกว่าตะวันตกถึง 50%</li>
+          </ol>
+          <p><em>ข้อควรระวัง:</em> ข้อพิพาทลิขสิทธิ์จากการนำงานเขียนไปฝึกฝน LLM โดยไม่ได้รับอนุญาต และกฎระเบียบดิจิทัลที่มีโทษปรับสูงสุดถึง 10% ของรายได้ทั่วโลก</p>
+
+          <h3>7.2 แผนปฏิบัติการ 30 วันสำหรับผู้เริ่มต้น</h3>
+          <ol>
+            <li><strong>สัปดาห์ที่ 1 — วิจัยตลาดและวางโครงสร้าง:</strong> สำรวจหัวข้อด้วย Google Trends และ Meb กำหนดกลุ่มเป้าหมาย ปัญหา และสารบัญ</li>
+            <li><strong>สัปดาห์ที่ 2 — ผลิตต้นฉบับและรวบรวมข้อมูล:</strong> เขียนเนื้อหาผสานประสบการณ์จริง ใช้ AI ช่วยร่าง/ขัดเกลา ตรวจคำผิด</li>
+            <li><strong>สัปดาห์ที่ 3 — จัดหน้า ออกแบบปก และแปลงไฟล์:</strong> ตั้งค่า A5 ฟอนต์สม่ำเสมอ Gutter = 0 ปก 1600×2400 px แปลงไฟล์ .docx/.pdf ตัดไฟล์ Sample และตรวจเช็กลิสต์ 5 ข้อ</li>
+            <li><strong>สัปดาห์ที่ 4 — จดสิทธิ์ ลงขาย และเปิดแคมเปญโปรโมต:</strong> ใส่ข้อความลิขสิทธิ์ (หรือจดแจ้ง/ขอ ISBN) คำนวณราคา อัปโหลดขึ้น Meb/Pinto/Google Play Books ทำ Flipbook ตัวอย่างบน FlipHTML5 แล้วโปรโมตผ่านโซเชียลมีเดีย</li>
+          </ol>
+        </section>
+
+        <footer class="book-footer ui-font">
+          <span>สร้างจากต้นฉบับ: คู่มือสร้างและขาย eBook ให้ปัง</span>
+          <a href="#" style="color:var(--accent); text-decoration:none; font-weight:600;">↑ กลับขึ้นด้านบน</a>
+        </footer>
+      </article>
+    </main>
+  </div>
+
+  <script>
+    // Progress bar + persist reading progress for Bookshelf
+    const BOOK_ID = 'ebook-guide';
+    const progressBar = document.getElementById('progressBar');
+    let saveTimer = null;
+    window.addEventListener('scroll', () => {
+      const h = document.documentElement;
+      const max = h.scrollHeight - h.clientHeight;
+      const pct = max > 0 ? Math.min(100, Math.round((h.scrollTop / max) * 100)) : 0;
+      progressBar.style.width = `${pct}%`;
+      clearTimeout(saveTimer);
+      saveTimer = setTimeout(() => {
+        try {
+          localStorage.setItem(`ebook-progress-${BOOK_ID}`, JSON.stringify({
+            percent: pct,
+            scrollY: Math.round(h.scrollTop),
+            updatedAt: Date.now()
+          }));
+        } catch {}
+      }, 250);
+    });
+
+    // Mobile TOC drawer
+    const sidebar = document.getElementById('sidebar');
+    const backdrop = document.getElementById('backdrop');
+    const tocToggle = document.getElementById('tocToggle');
+    const closeToc = () => {
+      sidebar.classList.remove('open');
+      backdrop.classList.remove('open');
+    };
+    tocToggle.addEventListener('click', () => {
+      sidebar.classList.toggle('open');
+      backdrop.classList.toggle('open');
+    });
+    backdrop.addEventListener('click', closeToc);
+    document.querySelectorAll('#tocList a').forEach(a => a.addEventListener('click', closeToc));
+
+    // Active TOC link
+    const sections = document.querySelectorAll('section[id], h3[id]');
+    const tocLinks = document.querySelectorAll('#tocList a');
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          tocLinks.forEach(l => l.classList.toggle('active', l.getAttribute('href') === `#${entry.target.id}`));
+        }
+      });
+    }, { rootMargin: '-20% 0px -70% 0px' });
+    sections.forEach(s => observer.observe(s));
+
+    // Font size controls
+    let fontSize = Number(localStorage.getItem('ebook-font-size')) || 17;
+    const applyFont = () => {
+      document.documentElement.style.setProperty('--reader-font-size', `${fontSize}px`);
+      localStorage.setItem('ebook-font-size', fontSize);
+    };
+    applyFont();
+    document.getElementById('fontDec').addEventListener('click', () => {
+      fontSize = Math.max(14, fontSize - 1);
+      applyFont();
+    });
+    document.getElementById('fontInc').addEventListener('click', () => {
+      fontSize = Math.min(24, fontSize + 1);
+      applyFont();
+    });
+
+    // Theme cycle (light -> sepia -> dark)
+    const themes = ['light', 'sepia', 'dark'];
+    const themeIcons = { light: '🌙', sepia: '☀️', dark: '📜' };
+    let theme = localStorage.getItem('ebook-theme') || 'light';
+    const themeBtn = document.getElementById('themeBtn');
+    const applyTheme = () => {
+      document.documentElement.setAttribute('data-theme', theme);
+      themeBtn.textContent = themeIcons[theme];
+      localStorage.setItem('ebook-theme', theme);
+    };
+    applyTheme();
+    themeBtn.addEventListener('click', () => {
+      theme = themes[(themes.indexOf(theme) + 1) % themes.length];
+      applyTheme();
+    });
+
+    // Share button
+    document.getElementById('shareBtn').addEventListener('click', async () => {
+      try {
+        await navigator.clipboard.writeText(window.location.href);
+        const btn = document.getElementById('shareBtn');
+        btn.textContent = 'คัดลอกแล้ว!';
+        setTimeout(() => (btn.textContent = 'แชร์'), 1800);
+      } catch {
+        alert('คัดลอกลิงก์จากแถบที่อยู่เบราว์เซอร์ได้เลยครับ');
+      }
+    });
+
+    // Interactive Price Calculator
+    const inputs = ['wordCount', 'multiplier', 'fixedCost', 'minSales'].map(id => document.getElementById(id));
+    const calcResult = document.getElementById('calcResult');
+    const updateCalc = () => {
+      const words = Number(document.getElementById('wordCount').value) || 0;
+      const mult = Number(document.getElementById('multiplier').value) || 0.0025;
+      const cost = Number(document.getElementById('fixedCost').value) || 0;
+      const minSales = Math.max(1, Number(document.getElementById('minSales').value) || 1);
+      const base = Math.round(words * mult);
+      const perUnit = Math.round(cost / minSales);
+      const total = base + perUnit;
+      const charm = total >= 20 ? Math.floor(total / 10) * 10 - 1 : total;
+      calcResult.innerHTML = `ราคาตั้งต้นจากจำนวนคำ: ${base.toLocaleString()} บาท + ต้นทุนต่อเล่ม: ${perUnit.toLocaleString()} บาท = <strong>${total.toLocaleString()} บาท</strong> (แนะนำปรับลงท้ายสวยๆ เช่น ${charm.toLocaleString()} บาท)`;
+    };
+    inputs.forEach(el => el.addEventListener('input', updateCalc));
+
+    // Light copy protection (deters casual copying while keeping calculator inputs usable)
+    const isEditable = (el) => el && (el.tagName === 'INPUT' || el.tagName === 'TEXTAREA' || el.tagName === 'SELECT');
+    document.addEventListener('contextmenu', (e) => {
+      if (!isEditable(e.target)) e.preventDefault();
+    });
+    document.addEventListener('copy', (e) => {
+      if (!isEditable(e.target)) e.preventDefault();
+    });
+    document.addEventListener('keydown', (e) => {
+      if (isEditable(e.target)) return;
+      const key = (e.key || '').toLowerCase();
+      if ((e.ctrlKey || e.metaKey) && ['c', 's', 'p', 'u'].includes(key)) {
+        e.preventDefault();
+      }
+    });
+  </script>
+</body>
+</html>
