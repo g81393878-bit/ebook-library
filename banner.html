@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>แบนเนอร์คลัง eBook ออนไลน์ (1200×630)</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Thai:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <style>
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 16px;
+      background: #0b1120;
+      font-family: "Noto Sans Thai", system-ui, sans-serif;
+      padding: 20px;
+    }
+    .hint {
+      color: #94a3b8;
+      font-size: 14px;
+    }
+    .banner {
+      width: 1200px;
+      height: 630px;
+      position: relative;
+      overflow: hidden;
+      border-radius: 20px;
+      background: linear-gradient(135deg, #0b1533 0%, #17357e 52%, #1d4ed8 80%, #0284c7 100%);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      padding: 56px 72px;
+      color: #ffffff;
+      box-shadow: 0 30px 80px rgba(0, 0, 0, 0.45);
+    }
+    .glow-1 {
+      position: absolute;
+      width: 520px;
+      height: 520px;
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(56, 189, 248, 0.28) 0%, transparent 70%);
+      top: -180px;
+      right: -120px;
+      pointer-events: none;
+    }
+    .glow-2 {
+      position: absolute;
+      width: 440px;
+      height: 440px;
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(96, 165, 250, 0.22) 0%, transparent 70%);
+      bottom: -160px;
+      left: -100px;
+      pointer-events: none;
+    }
+    .badge {
+      position: relative;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 10px 26px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.16);
+      border: 1px solid rgba(255, 255, 255, 0.28);
+      font-size: 22px;
+      font-weight: 600;
+      letter-spacing: 0.02em;
+      margin-bottom: 28px;
+    }
+    h1 {
+      position: relative;
+      margin: 0 0 18px;
+      font-size: 84px;
+      font-weight: 800;
+      line-height: 1.2;
+      text-shadow: 0 6px 24px rgba(0, 0, 0, 0.25);
+    }
+    .subtitle {
+      position: relative;
+      margin: 0 0 44px;
+      font-size: 28px;
+      font-weight: 400;
+      color: rgba(255, 255, 255, 0.92);
+      line-height: 1.5;
+    }
+    .cta {
+      position: relative;
+      display: inline-flex;
+      align-items: center;
+      gap: 12px;
+      background: #ffffff;
+      color: #1e3a8a;
+      font-size: 30px;
+      font-weight: 700;
+      padding: 18px 42px;
+      border-radius: 999px;
+      box-shadow: 0 14px 36px rgba(0, 0, 0, 0.28);
+    }
+  </style>
+</head>
+<body>
+  <div class="banner" id="banner">
+    <div class="glow-1"></div>
+    <div class="glow-2"></div>
+    <div class="badge">✨ อ่านฟรี • ไม่ต้องโหลดแอป</div>
+    <h1>คลัง eBook ออนไลน์</h1>
+    <p class="subtitle">เปิดอ่านบนมือถือได้ทันที • ปรับขนาดตัวอักษรได้ • มีปุ่มฟังเสียงอ่าน</p>
+    <div class="cta">📖 กดอ่านได้ที่คอมเมนต์แรก ↓</div>
+  </div>
+  <div class="hint">ขนาดพอดี 1200 × 630 px — แคปภาพกรอบสีน้ำเงินด้านบนไปใช้เป็นรูปโพสต์หรือรูปปก Facebook Page ได้เลยครับ</div>
+</body>
+</html>
