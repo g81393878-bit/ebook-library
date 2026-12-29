@@ -400,7 +400,7 @@
 <body>
   <header class="hero">
     <div class="hero-inner">
-      <div class="hero-badge ui-font">ONLINE BOOKSHELF • รองรับคลังหนังสือหลักร้อยเล่ม</div>
+      <div class="hero-badge ui-font">✨ อ่านฟรี • ไม่ต้องโหลดแอป</div>
       <h1>คลัง eBook ออนไลน์</h1>
       <p>รวมคู่มือและหนังสือคุณภาพ เปิดอ่านบนมือถือหรือคอมพิวเตอร์ได้ทันทีจากลิงก์เดียว</p>
       <div class="search-box">
@@ -435,7 +435,7 @@
   </main>
 
   <footer class="ui-font">
-    เพิ่มหนังสือเล่มใหม่ได้ที่ <code>data/books.json</code> • รองรับการแสดงผลแบบแบ่งหน้า (ทีละ 24 เล่ม) เพื่อความเร็วแม้มีเป็นร้อยเล่ม
+    © คลัง eBook ออนไลน์ • เปิดอ่านฟรีได้ทุกอุปกรณ์
   </footer>
 
   <script>
@@ -561,7 +561,7 @@
         const card = document.createElement("article");
         card.className = "card";
         const coverStyle = book.coverImage
-          ? `background-image: linear-gradient(to top, rgba(15,23,42,0.75), rgba(15,23,42,0.1)), url('${book.coverImage}');`
+          ? `background-image: linear-gradient(to top, rgba(15,23,42,0.82) 0%, rgba(15,23,42,0.18) 55%, rgba(15,23,42,0.1) 100%), url('${book.coverImage}'); background-position: center 22%;`
           : `background: ${book.coverGradient || "linear-gradient(135deg, #1e3a8a, #2563eb)"};`;
 
         const progressHtml = prog && prog.percent > 0 ? `
@@ -593,17 +593,6 @@
         `;
         grid.appendChild(card);
       });
-
-      if (activeCategory === "ทั้งหมด" && !searchQuery.trim() && filtered.length < 6) {
-        const addCard = document.createElement("div");
-        addCard.className = "card card-add ui-font";
-        addCard.innerHTML = `
-          <div style="font-size:2rem; margin-bottom:8px;">＋</div>
-          <h3 style="margin:0 0 8px; color:var(--text);">พื้นที่สำหรับเล่มถัดไป</h3>
-          <p style="margin:0; font-size:0.9rem;">วางโฟลเดอร์หนังสือใหม่ใน <code>books/</code><br />แล้วเพิ่มรายการใน <code>data/books.json</code></p>
-        `;
-        grid.appendChild(addCard);
-      }
 
       loadMoreWrap.style.display = filtered.length > visibleCount ? "block" : "none";
 
