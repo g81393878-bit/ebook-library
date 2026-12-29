@@ -1,7 +1,7 @@
 # แผนคอนเทนต์ 7 วันสำหรับสร้างฐานคนอ่าน (สูตร 80/20)
 
 เน้นคุยเรื่องทั่วไปที่คนอ่านสนใจก่อน แล้วค่อยเชื่อมเข้าสู่คลัง eBook ออนไลน์แบบเป็นธรรมชาติ:
-https://g81393878-bit.github.io/ebook-library/
+https://ebook-library.g81393878.workers.dev/
 
 ---
 
@@ -44,4 +44,4 @@ https://g81393878-bit.github.io/ebook-library/
 
 **คอมเมนต์แรก (วันที่ 7):**
 > 📖 เข้าชั้นหนังสือออนไลน์ฟรีที่นี่ได้เลยครับ:
-> https://g81393878-bit.github.io/ebook-library/
+> https://ebook-library.g81393878.workers.dev/
